@@ -1,6 +1,6 @@
 /**
- * Home Page Controller (index.html)
- * Loads live archive statistics and the 6 most recent Lost & Found reports.
+ * وحدة الصفحة الرئيسية (index.html)
+ * تقوم بجلب الإحصائيات الحية وأحدث ٦ بلاغات من السيرفر.
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -21,10 +21,10 @@ async function loadStats() {
 
     const liveLabel = document.getElementById('nav-live-count');
     if (liveLabel) {
-      liveLabel.textContent = `Archive Live · ${s.found_open + s.lost_open} Open`;
+      liveLabel.textContent = `الأرشيف نشط · ${s.found_open + s.lost_open} بلاغ مفتوح`;
     }
   } catch (err) {
-    console.error('Stats load failed:', err);
+    console.error('فشل تحميل الإحصائيات:', err);
   }
 }
 
@@ -38,9 +38,9 @@ async function loadRecentItems() {
     if (!items.length) {
       grid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
-          <h3>No reports logged yet</h3>
-          <p>Be the first to report a found or lost item in the archive.</p>
-          <a href="report.html" class="btn btn-accent">Report an Item +</a>
+          <h3>لا توجد بلاغات مسجّلة حتى الآن</h3>
+          <p>كن أول من يسجّل غرضاً موجوداً أو مفقوداً لمساعدة الآخرين.</p>
+          <a href="report.html" class="btn btn-accent">أبلغ عن غرض +</a>
         </div>
       `;
       return;
@@ -50,7 +50,7 @@ async function loadRecentItems() {
   } catch (err) {
     grid.innerHTML = `
       <div class="empty-state" style="grid-column: 1 / -1;">
-        <h3>Could not load archive</h3>
+        <h3>تعذر تحميل الأرشيف</h3>
         <p>${TraceUI.escapeHtml(err.message)}</p>
       </div>
     `;

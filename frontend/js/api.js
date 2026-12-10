@@ -1,23 +1,18 @@
 /**
- * TRACE. API Client
- * Centralized wrapper around fetch() to communicate with the separated PHP backend.
- * Every backend response follows: { success: boolean, message: string, data?: object }
+ * أثر. — عميل الاتصال بالـ API
+ * يجمع كل طلبات fetch() للتواصل مع الباك إند المنفصل (PHP JSON REST API).
  */
 
 window.TraceAPI = (function () {
   const API_BASE = '../backend/api';
   const UPLOADS_BASE = '../backend/uploads';
 
-  /**
-   * Low-level request helper with consistent JSON parsing & error handling.
-   */
   async function request(endpoint, options = {}) {
     const config = {
       credentials: 'same-origin',
       ...options,
     };
 
-    // Only set JSON Content-Type if body is a plain object (not FormData)
     if (config.body && !(config.body instanceof FormData)) {
       config.headers = {
         'Content-Type': 'application/json',
@@ -30,18 +25,18 @@ window.TraceAPI = (function () {
     try {
       response = await fetch(`${API_BASE}/${endpoint}`, config);
     } catch (networkErr) {
-      throw new Error('Cannot connect to the PHP backend. Make sure your PHP server is running.');
+      throw new Error('تعذر الاتصال بالسيرفر. تأكد من أن سيرفر PHP يعمل.');
     }
 
     let payload;
     try {
       payload = await response.json();
     } catch (parseErr) {
-      throw new Error('Unexpected response from server. Check that PHP is executing properly.');
+      throw new Error('استجابة غير متوقعة من السيرفر. تأكد من تشغيل PHP بشكل صحيح.');
     }
 
     if (!response.ok || !payload.success) {
-      const error = new Error(payload.message || 'Request failed.');
+      const error = new Error(payload.message || 'حدث خطأ أثناء تنفيذ الطلب.');
       error.status = response.status;
       error.errors = payload.errors || {};
       throw error;

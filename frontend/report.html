@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Report an Item — TRACE. Lost &amp; Found</title>
+  <title>أبلغ عن غرض — أثر.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -15,22 +15,22 @@
 <body>
   <header class="navbar">
     <div class="container navbar__inner">
-      <a href="index.html" class="brand">TRACE<span class="accent-dot accent-dot--sm"></span></a>
+      <a href="index.html" class="brand">أثر<span class="accent-dot accent-dot--sm"></span></a>
 
-      <nav aria-label="Primary navigation">
+      <nav aria-label="القائمة الرئيسية">
         <ul class="nav-links" id="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="browse.html">Archive</a></li>
-          <li><a href="report.html" class="active">Report</a></li>
-          <li><a href="index.html#how-it-works">How It Works</a></li>
-          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="browse.html">الأرشيف</a></li>
+          <li><a href="report.html" class="active">أبلغ عن غرض</a></li>
+          <li><a href="index.html#how-it-works">كيف تعمل المنصة</a></li>
+          <li><a href="dashboard.html">لوحة التحكم</a></li>
         </ul>
       </nav>
 
       <div class="nav-right">
-        <span class="nav-clock" id="nav-clock">LOC 00:00:00</span>
+        <span class="nav-clock" id="nav-clock">00:00:00</span>
         <div class="nav-auth-slot" id="nav-auth-slot"></div>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <button class="nav-toggle" id="nav-toggle" aria-label="فتح القائمة" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="3" y1="7" x2="21" y2="7"></line>
             <line x1="3" y1="17" x2="21" y2="17"></line>
@@ -44,44 +44,44 @@
     <section class="page-header">
       <div class="container page-header__inner">
         <div>
-          <div class="section-meta"><span>[02]</span> &mdash; New Registry Entry</div>
-          <h1 class="page-header__title">Report an item<span class="accent-dot"></span></h1>
+          <div class="section-meta"><span>[02]</span> تسجيل بلاغ جديد</div>
+          <h1 class="page-header__title">أبلغ عن غرض<span class="accent-dot"></span></h1>
         </div>
-        <a href="browse.html" class="btn btn-ghost">View Archive &rarr;</a>
+        <a href="browse.html" class="btn btn-ghost">عرض الأرشيف &larr;</a>
       </div>
     </section>
 
     <section class="container">
-      <!-- Shown when user is not logged in -->
+      <!-- يظهر للزوار قبل تسجيل الدخول -->
       <div id="report-auth-gate" style="display: none; padding: 56px 0;">
         <div class="empty-state">
-          <h3>Sign in required to publish a report</h3>
-          <p>Creating an account lets you manage claims, verify true owners, and mark items returned.</p>
-          <a href="auth.html?next=report.html" class="btn btn-accent">Sign In or Register &rarr;</a>
+          <h3>يرجى تسجيل الدخول لنشر بلاغ جديد</h3>
+          <p>إنشاء حساب يمكّنك من متابعة بلاغاتك، مراجعة طلبات إثبات الملكية، وتحديث حالة الغرض بعد تسليمه.</p>
+          <a href="auth.html?next=report.html" class="btn btn-accent">تسجيل الدخول أو إنشاء حساب &larr;</a>
         </div>
       </div>
 
-      <!-- Report Form (Shown when authenticated) -->
+      <!-- نموذج الإبلاغ -->
       <div class="report-layout" id="report-workspace" style="display: none;">
         <form id="report-form" class="panel-card" style="display: flex; flex-direction: column; gap: 20px;">
           <input type="hidden" name="type" id="report-type" value="found">
 
           <div>
-            <div class="form-label" style="margin-bottom: 10px;">Select Report Type</div>
+            <div class="form-label" style="margin-bottom: 10px;">اختر نوع البلاغ</div>
             <div class="type-selector">
               <button type="button" class="type-option active" data-type="found">
-                <strong>I Found Something</strong>
-                <span>Log an item waiting for its owner</span>
+                <strong>عثرت على غرض</strong>
+                <span>تسجيل غرض وجدته بانتظار صاحبه</span>
               </button>
               <button type="button" class="type-option" data-type="lost">
-                <strong>I Lost Something</strong>
-                <span>Post a public alert so finders can reach you</span>
+                <strong>فقدت غرضاً</strong>
+                <span>نشر تنبيه ليتمكن من وجده من الوصول إليك</span>
               </button>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="title" class="form-label">Item Title *</label>
+            <label for="title" class="form-label">اسم / عنوان الغرض *</label>
             <input
               type="text"
               id="title"
@@ -90,32 +90,32 @@
               required
               minlength="3"
               maxlength="140"
-              placeholder="e.g., Matte Black Wireless Headphones or Brown Leather Wallet"
+              placeholder="مثال: سماعة رأس لاسلكية أو محفظة جلد بني"
             >
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
-              <label for="category" class="form-label">Category *</label>
+              <label for="category" class="form-label">التصنيف *</label>
               <select id="category" name="category" class="form-control" required>
-                <option value="Electronics">Electronics</option>
-                <option value="Wallets & IDs">Wallets &amp; IDs</option>
-                <option value="Keys">Keys</option>
-                <option value="Bags">Bags</option>
-                <option value="Accessories">Accessories</option>
-                <option value="Documents">Documents</option>
-                <option value="Other">Other</option>
+                <option value="إلكترونيات">إلكترونيات</option>
+                <option value="محافظ وبطاقات">محافظ وبطاقات</option>
+                <option value="مفاتيح">مفاتيح</option>
+                <option value="حقائب">حقائب</option>
+                <option value="إكسسوارات">إكسسوارات</option>
+                <option value="مستندات">مستندات</option>
+                <option value="أخرى">أخرى</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label for="event_date" class="form-label">Date Found / Lost *</label>
+              <label for="event_date" class="form-label">تاريخ العثور / الفقد *</label>
               <input type="date" id="event_date" name="event_date" class="form-control" required>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="location" class="form-label">Location *</label>
+            <label for="location" class="form-label">المكان *</label>
             <input
               type="text"
               id="location"
@@ -124,25 +124,25 @@
               required
               minlength="2"
               maxlength="140"
-              placeholder="e.g., Maadi Metro Station, Central Library, Downtown Cafe"
+              placeholder="مثال: محطة مترو المعادي، الزمالك، مكتبة وسط البلد"
             >
           </div>
 
           <div class="form-group">
-            <label for="description" class="form-label">Description *</label>
+            <label for="description" class="form-label">وصف الغرض *</label>
             <textarea
               id="description"
               name="description"
               class="form-control"
               required
               minlength="10"
-              placeholder="Describe general appearance and where it was seen. For found items, keep one small detail private for verification."
+              placeholder="اكتب وصفاً عاماً للشكل والمكان والوقت. في حالة الموجودات، احتفظ بتفصيلة صغيرة سرية للتحقق من المالك."
             ></textarea>
           </div>
 
           <div class="form-group" id="verification-group">
             <label for="verification_question" class="form-label">
-              Ownership Verification Question (Optional &mdash; Recommended)
+              سؤال التحقق من الملكية (اختياري &mdash; يُنصح به)
             </label>
             <input
               type="text"
@@ -150,55 +150,55 @@
               name="verification_question"
               class="form-control"
               maxlength="250"
-              placeholder="e.g., What wallpaper is on the lock screen or what initials are inside?"
+              placeholder="مثال: ما لون الحافظة الداخلية أو ما الحروف المحفورة عليها؟"
             >
             <span class="form-hint">
-              Anyone claiming this item must answer this prompt before you decide to share contact info.
+              سيُطلب من أي شخص يطالب بالغرض الإجابة على هذا السؤال قبل أن تقرر مشاركة رقمك معه.
             </span>
           </div>
 
           <div class="form-group">
-            <label class="form-label" for="image-input">Photo Evidence (Optional, JPG / PNG / WEBP &mdash; Max 3 MB)</label>
+            <label class="form-label" for="image-input">صورة للغرض (اختياري — JPG / PNG / WEBP بحد أقصى ٣ ميجابايت)</label>
             <label for="image-input" class="upload-zone" id="upload-zone">
-              <div class="mono text-secondary" id="upload-label">Click to select an image file</div>
+              <div class="mono text-secondary" id="upload-label">اضغط هنا لاختيار صورة من جهازك</div>
               <input type="file" id="image-input" name="image" accept="image/jpeg,image/png,image/webp" hidden>
             </label>
             <div class="upload-preview" id="upload-preview">
-              <img id="preview-img" alt="Selected item preview">
+              <img id="preview-img" alt="معاينة الصورة المختارة">
             </div>
           </div>
 
           <div class="form-error" id="report-error"></div>
 
-          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-            <button type="submit" id="report-submit-btn" class="btn btn-accent">Publish Report &rarr;</button>
-            <a href="browse.html" class="btn btn-ghost">Cancel</a>
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <button type="submit" id="report-submit-btn" class="btn btn-accent">نشر البلاغ &larr;</button>
+            <a href="browse.html" class="btn btn-ghost">إلغاء</a>
           </div>
         </form>
 
-        <!-- Right Editorial Guidance Card -->
+        <!-- بطاقة إرشادات النشر الآمن -->
         <aside class="panel-card" style="display: flex; flex-direction: column; gap: 22px;">
-          <div class="mono-index">[PUBLISHING PROTOCOL]</div>
-          <h2 style="font-size: 1.45rem; letter-spacing: -0.03em; line-height: 1.2;">
-            Keep sensitive details private until verified.
+          <div class="mono-index">[إرشادات النشر الآمن]</div>
+          <h2 style="font-size: 1.4rem; font-weight: 800; line-height: 1.35;">
+            حافظ على خصوصية التفاصيل الحساسة لحين التأكد من المالك.
           </h2>
           <div style="display: flex; flex-direction: column; gap: 18px; border-top: 1px solid var(--border-subtle); padding-top: 20px;">
             <div>
-              <div class="mono text-primary" style="margin-bottom: 4px;">01 / Protect Personal IDs</div>
-              <p class="text-secondary" style="font-size: 0.86rem;">
-                Never photograph national ID numbers, bank cards, or full addresses. Describe the item generally instead.
+              <div class="mono" style="margin-bottom: 4px; color: var(--accent);">٠١ / حماية البطاقات والمستندات</div>
+              <p class="text-secondary" style="font-size: 0.88rem;">
+                لا تقم بتصوير الأرقام القومية أو البطاقات البنكية بشكل واضح؛ اكتفِ بذكر نوع المحفظة أو المستند والمكان فقط.
               </p>
             </div>
             <div>
-              <div class="mono text-primary" style="margin-bottom: 4px;">02 / Ask One Secret Detail</div>
-              <p class="text-secondary" style="font-size: 0.86rem;">
-                Use the verification prompt to ask something only the real owner would know (stickers, contents, engraving).
+              <div class="mono" style="margin-bottom: 4px; color: var(--accent);">٠٢ / اسأل عن تفصيلة مميزة</div>
+              <p class="text-secondary" style="font-size: 0.88rem;">
+                استخدم سؤال التحقق للسؤال عن علامة لا يعرفها إلا المالك الحقيقي (ملصق، محتوى داخلي، خلفية شاشة).
               </p>
             </div>
             <div>
-              <div class="mono text-primary" style="margin-bottom: 4px;">03 / Safe Public Handover</div>
-              <p class="text-secondary" style="font-size: 0.86rem;">
-                Your phone and email stay hidden until you explicitly approve a claim from your dashboard.
+              <div class="mono" style="margin-bottom: 4px; color: var(--accent);">٠٣ / تسليم في مكان عام</div>
+              <p class="text-secondary" style="font-size: 0.88rem;">
+                يبقى رقم هاتفك وبريدك مخفيين تماماً ولا يظهران إلا بعد موافقتك المباشرة من لوحة التحكم.
               </p>
             </div>
           </div>
@@ -209,8 +209,8 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <a href="index.html" class="brand">TRACE<span class="accent-dot accent-dot--sm"></span></a>
-      <p class="footer__meta">Public Lost &amp; Found Platform &mdash; Safe Verification Workflow</p>
+      <a href="index.html" class="brand">أثر<span class="accent-dot accent-dot--sm"></span></a>
+      <p class="footer__meta">منصة أثر للمفقودات والموجودات &mdash; نظام توثيق آمن</p>
     </div>
   </footer>
 

@@ -4,7 +4,7 @@
  *
  * Uses a single portable SQLite file stored in `backend/database/lost_found.sqlite`.
  * On the very first request, it automatically creates the tables from `schema.sql`
- * and populates sample demo records so the app is ready immediately.
+ * and populates sample Arabic demo records so the app is ready immediately.
  */
 
 declare(strict_types=1);
@@ -19,7 +19,7 @@ function getDatabase(): PDO
 
     if (!in_array('sqlite', PDO::getAvailableDrivers(), true)) {
         throw new RuntimeException(
-            'PHP SQLite PDO driver is not enabled. Uncomment "extension=pdo_sqlite" in php.ini and restart your server.'
+            'مشغّل SQLite PDO غير مفعّل في PHP. يرجى تفعيل "extension=pdo_sqlite" في ملف php.ini وإعادة تشغيل السيرفر.'
         );
     }
 
@@ -58,17 +58,17 @@ function initializeSchema(PDO $pdo): void
     $sql = file_get_contents($schemaPath);
 
     if ($sql === false) {
-        throw new RuntimeException('Could not read database schema file.');
+        throw new RuntimeException('تعذر قراءة ملف هيكلة قاعدة البيانات schema.sql.');
     }
 
     $pdo->exec($sql);
 }
 
 /**
- * Inserts realistic demo accounts and Lost & Found records on first run.
+ * Inserts realistic Arabic demo accounts and Lost & Found records on first run.
  * Demo credentials:
- *   - layla@trace.local / demo1234
- *   - omar@trace.local  / demo1234
+ *   - layla@athar.local / demo1234
+ *   - omar@athar.local  / demo1234
  */
 function seedDemoData(PDO $pdo): void
 {
@@ -84,16 +84,16 @@ function seedDemoData(PDO $pdo): void
         'INSERT INTO users (full_name, email, phone, password_hash) VALUES (?, ?, ?, ?)'
     );
 
-    $userStmt->execute(['Layla Mansour', 'layla@trace.local', '+20 100 412 8890', $passwordHash]);
+    $userStmt->execute(['ليلى منصور', 'layla@athar.local', '0100 412 8890', $passwordHash]);
     $laylaId = (int) $pdo->lastInsertId();
 
-    $userStmt->execute(['Omar Hassan', 'omar@trace.local', '+20 111 734 2219', $passwordHash]);
+    $userStmt->execute(['عمر حسن', 'omar@athar.local', '0111 734 2219', $passwordHash]);
     $omarId = (int) $pdo->lastInsertId();
 
-    $userStmt->execute(['Nadia Karim', 'nadia@trace.local', '+20 122 509 6140', $passwordHash]);
+    $userStmt->execute(['نادية كريم', 'nadia@athar.local', '0122 509 6140', $passwordHash]);
     $nadiaId = (int) $pdo->lastInsertId();
 
-    // 2. Seed Sample Lost & Found Items
+    // 2. Seed Sample Lost & Found Items (Arabic)
     $itemStmt = $pdo->prepare(
         'INSERT INTO items
             (user_id, type, title, category, location, event_date, description, verification_question, image_path, status)
@@ -105,47 +105,47 @@ function seedDemoData(PDO $pdo): void
         [
             $laylaId,
             'found',
-            'Matte Black Over-Ear Wireless Headphones',
-            'Electronics',
-            'Zamalek Coffee District, Cairo',
+            'سماعة رأس لاسلكية رمادي داكن',
+            'إلكترونيات',
+            'منطقة مقاهي الزمالك، القاهرة',
             date('Y-m-d', strtotime('-2 days')),
-            'Found left on an outdoor corner table near the bakery entrance around 7:30 PM. Still inside a soft protective pouch with minor wear on the headband.',
-            'What brand name and small sticker are on the left earcup?',
+            'تم العثور على السماعة متروكة على طاولة خارجية بجوار مدخل المخبز حوالي الساعة ٧:٣٠ مساءً. حالتها ممتازة وداخل جراب قماش خفيف.',
+            'ما هي العلامة التجارية والملصق الصغير الموجود على الجانب الأيسر للسماعة؟',
             'seed-headphones.jpg',
             'open',
         ],
         [
             $omarId,
             'found',
-            'Dark Leather Bi-Fold Wallet',
-            'Wallets & IDs',
-            'Maadi Metro Station — Platform 2',
+            'محفظة جلد طبيعي بني داكن',
+            'محافظ وبطاقات',
+            'محطة مترو المعادي — رصيف ٢',
             date('Y-m-d', strtotime('-1 day')),
-            'Picked up near the ticket turnstiles during morning rush hour. Contains transit cards and folded receipts — kept safely sealed until verified by the owner.',
-            'What initials are embossed inside the lower right corner?',
+            'وجدتها بالقرب من بوابات التذاكر في الصباح. تحتوي على كروت مواصلات وإيصالات — محتفظ بها بأمان كامل لحين التأكد من صاحبها الحقيقي.',
+            'ما هي الحروف المحفورة في الزاوية الداخلية للمحفظة؟',
             'seed-wallet.svg',
             'open',
         ],
         [
             $nadiaId,
             'found',
-            'Car Key Fob & Brass House Keys',
-            'Keys',
-            'Downtown Bookshop Arcade',
+            'ميدالية بها ريموت سيارة ومفاتيح منزل',
+            'مفاتيح',
+            'ممر المكتبات — وسط البلد',
             date('Y-m-d', strtotime('-3 days')),
-            'Set of three keys attached to a black keyless car fob on a matte black split ring. Handed in near the courtyard steps.',
-            'Which car brand logo is on the key fob and what color is the small tag?',
+            'مجموعة مفاتيح نحاسية مع ريموت سيارة أسود في حلقة معدنية واحدة، تم العثور عليها عند درجات المدخل الرئيسي.',
+            'ما نوع شعار السيارة الموجود على الريموت وما لون الميدالية الصغيرة المرفقة؟',
             'seed-keys.svg',
             'open',
         ],
         [
             $laylaId,
             'lost',
-            'Brushed Steel Analog Wristwatch',
-            'Accessories',
-            'New Cairo City Park — West Walkway',
+            'ساعة يد كلاسيكية فضية بسوار أسود',
+            'إكسسوارات',
+            'حديقة القاهرة الجديدة — الممشى الغربي',
             date('Y-m-d', strtotime('-4 days')),
-            'Lost my minimalist steel wristwatch with a black leather strap while jogging near the south fountain. It has deep sentimental value — please reach out if found.',
+            'فقدت ساعتي الكلاسيكية ذات الإطار الفضي والسوار الجلدي الأسود أثناء المشي بالقرب من النافورة الجنوبية. لها قيمة معنوية كبيرة لدي وأرجو التواصل في حال العثور عليها.',
             null,
             'seed-watch.svg',
             'open',
@@ -153,11 +153,11 @@ function seedDemoData(PDO $pdo): void
         [
             $omarId,
             'lost',
-            'Charcoal Canvas Laptop Backpack (15")',
-            'Bags',
-            'Heliopolis Korba Tram Stop',
+            'حقيبة ظهر قماش رمادي (لابتوب ١٥ بوصة)',
+            'حقائب',
+            'الكوربة، مصر الجديدة — بجوار الموقف',
             date('Y-m-d', strtotime('-5 days')),
-            'Left a dark gray canvas backpack on the bench while boarding. Contains university notebooks, a silver charger, and a sketch folder.',
+            'نسيت حقيبة ظهر رمادية داكنة على المقعد، بداخلها كراسات جامعية وشاحن فضي وملف رسومات. أرجو ممن وجدها التواصل معي.',
             null,
             null,
             'open',
@@ -165,12 +165,12 @@ function seedDemoData(PDO $pdo): void
         [
             $nadiaId,
             'found',
-            'Silver Prescription Eyeglasses in Hard Case',
-            'Accessories',
-            'Opera House Metro Exit',
+            'نظارة طبية بإطار معدني فضي داخل علبة كحلي',
+            'إكسسوارات',
+            'مخرج مترو الأوبرا — الجهة الغربية',
             date('Y-m-d', strtotime('-7 days')),
-            'Thin silver metallic frames found inside a dark navy hard case near the west staircase. Safely returned after verification.',
-            'What color is the cleaning cloth inside the case?',
+            'نظارة طبية بإطار رفيع داخل علبة صلبة لونها كحلي داكن. تم التحقق من صاحبها وتسليمها له بنجاح.',
+            'ما لون منديل تنظيف العدسات الموجود داخل العلبة؟',
             null,
             'returned',
         ],
@@ -182,7 +182,7 @@ function seedDemoData(PDO $pdo): void
         $itemIds[] = (int) $pdo->lastInsertId();
     }
 
-    // 3. Seed One Sample Pending Claim (so Dashboard immediately demonstrates the claim workflow)
+    // 3. Seed One Sample Pending Claim (so Dashboard immediately shows the approval workflow)
     $claimStmt = $pdo->prepare(
         'INSERT INTO claims (item_id, claimant_id, message, contact_info, status)
          VALUES (?, ?, ?, ?, ?)'
@@ -192,8 +192,8 @@ function seedDemoData(PDO $pdo): void
     $claimStmt->execute([
         $itemIds[0],
         $omarId,
-        'These are Sony WH-1000XM4 headphones with a tiny red vinyl triangle sticker on the left cup. I left them right after closing my laptop.',
-        '+20 111 734 2219 / omar@trace.local',
+        'السماعة نوعها سوني WH-1000XM4 وعليها ملصق مثلث صغير أحمر على الجانب الأيسر. نسيتها بعد ما قفلت اللابتوب مباشرة.',
+        '0111 734 2219 / omar@athar.local',
         'pending',
     ]);
 }

@@ -1,6 +1,6 @@
 /**
- * User Dashboard Controller (dashboard.html)
- * Manages the user's posted items, incoming ownership claims, and outgoing claim requests.
+ * وحدة لوحة التحكم (dashboard.html)
+ * تدير بلاغات المستخدم، الطلبات الواردة (قبول / رفض)، والطلبات الصادرة.
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -22,6 +22,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   let incomingClaims = [];
   let outgoingClaims = [];
 
+  const CLAIM_STATUS_LABELS = {
+    pending: 'قيد المراجعة',
+    approved: 'مقبول',
+    rejected: 'مرفوض',
+  };
+
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       activeTab = tab.dataset.tab;
@@ -41,15 +47,15 @@ document.addEventListener('DOMContentLoaded', async () => {
       incomingClaims = claimsRes.data.incoming;
       outgoingClaims = claimsRes.data.outgoing;
 
-      document.getElementById('tab-reports').textContent = `My Reports (${myReports.length})`;
-      document.getElementById('tab-incoming').textContent = `Incoming Claims (${incomingClaims.length})`;
-      document.getElementById('tab-outgoing').textContent = `My Claims (${outgoingClaims.length})`;
+      document.getElementById('tab-reports').textContent = `بلاغاتي (${myReports.length})`;
+      document.getElementById('tab-incoming').textContent = `طلبات واردة (${incomingClaims.length})`;
+      document.getElementById('tab-outgoing').textContent = `طلباتي المرسلة (${outgoingClaims.length})`;
 
       renderActiveTab();
     } catch (err) {
       contentEl.innerHTML = `
         <div class="empty-state">
-          <h3>Could not load dashboard</h3>
+          <h3>تعذر تحميل لوحة التحكم</h3>
           <p>${TraceUI.escapeHtml(err.message)}</p>
         </div>
       `;
@@ -72,9 +78,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!myReports.length) {
       contentEl.innerHTML = `
         <div class="empty-state">
-          <h3>You haven&rsquo;t posted any reports yet</h3>
-          <p>Found something on the street or misplaced an item? Publish your first report now.</p>
-          <a href="report.html" class="btn btn-accent">Report an Item +</a>
+          <h3>لم تنشر أي بلاغات بعد</h3>
+          <p>هل عثرت على شيء أو فقدت أحد متعلقاتك؟ انشر أول بلاغ الآن.</p>
+          <a href="report.html" class="btn btn-accent">أبلغ عن غرض +</a>
         </div>
       `;
       return;
@@ -83,33 +89,35 @@ document.addEventListener('DOMContentLoaded', async () => {
     contentEl.innerHTML = myReports
       .map((item) => {
         const typeBadge = item.type === 'found' ? 'badge--found' : 'badge--lost';
+        const typeLabel = item.type === 'found' ? 'تم العثور عليه' : 'مفقود';
         const statusBadge = item.status === 'returned' ? 'badge--returned' : 'badge--pending';
+        const statusLabel = item.status === 'returned' ? 'تم التسليم' : 'مفتوح';
         const nextStatus = item.status === 'open' ? 'returned' : 'open';
-        const toggleText = item.status === 'open' ? 'Mark Returned' : 'Reopen';
+        const toggleText = item.status === 'open' ? 'تحديد كـ «تم التسليم»' : 'إعادة الفتح';
 
         return `
           <div class="dash-row">
             <div class="dash-row__main">
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                <span class="badge ${typeBadge}">${esc(item.type)}</span>
-                <span class="badge ${statusBadge}">${esc(item.status)}</span>
+                <span class="badge ${typeBadge}">${typeLabel}</span>
+                <span class="badge ${statusBadge}">${statusLabel}</span>
                 <span class="mono text-muted">${esc(item.category)} &middot; ${TraceUI.formatDate(item.event_date)}</span>
               </div>
-              <a href="item.html?id=${encodeURIComponent(item.id)}" style="font-size: 1.15rem; font-weight: 700;">
+              <a href="item.html?id=${encodeURIComponent(item.id)}" style="font-size: 1.15rem; font-weight: 800;">
                 ${esc(item.title)}
               </a>
-              <div class="text-secondary" style="font-size: 0.88rem;">
-                ${esc(item.location)} &middot; ${item.claims_count} claim${Number(item.claims_count) === 1 ? '' : 's'}
+              <div class="text-secondary" style="font-size: 0.9rem;">
+                ${esc(item.location)} &middot; عدد طلبات التحقق: ${item.claims_count}
               </div>
             </div>
 
             <div class="dash-row__actions">
-              <a href="item.html?id=${encodeURIComponent(item.id)}" class="btn btn-ghost btn-sm">View</a>
+              <a href="item.html?id=${encodeURIComponent(item.id)}" class="btn btn-ghost btn-sm">عرض</a>
               <button type="button" class="btn btn-success btn-sm js-toggle-status" data-id="${item.id}" data-status="${nextStatus}">
                 ${toggleText}
               </button>
               <button type="button" class="btn btn-danger btn-sm js-delete-item" data-id="${item.id}">
-                Delete
+                حذف
               </button>
             </div>
           </div>
@@ -120,8 +128,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     contentEl.querySelectorAll('.js-toggle-status').forEach((btn) => {
       btn.addEventListener('click', async () => {
         try {
-          await TraceAPI.items.updateStatus(Number(btn.dataset.id), btn.dataset.status);
-          TraceUI.showToast(`Report marked as ${btn.dataset.status}.`, 'success');
+          const res = await TraceAPI.items.updateStatus(Number(btn.dataset.id), btn.dataset.status);
+          TraceUI.showToast(res.message, 'success');
           loadAllData();
         } catch (err) {
           TraceUI.showToast(err.message, 'error');
@@ -131,10 +139,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     contentEl.querySelectorAll('.js-delete-item').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        if (!window.confirm('Delete this report permanently?')) return;
+        if (!window.confirm('هل تريد حذف هذا البلاغ نهائياً؟')) return;
         try {
           await TraceAPI.items.remove(Number(btn.dataset.id));
-          TraceUI.showToast('Report deleted.', 'info');
+          TraceUI.showToast('تم حذف البلاغ.', 'info');
           loadAllData();
         } catch (err) {
           TraceUI.showToast(err.message, 'error');
@@ -149,8 +157,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!incomingClaims.length) {
       contentEl.innerHTML = `
         <div class="empty-state">
-          <h3>No incoming claims yet</h3>
-          <p>When someone submits an ownership claim on one of your reports, it will appear here for review.</p>
+          <h3>لا توجد طلبات واردة حالياً</h3>
+          <p>عندما يتقدم شخص ما بطلب إثبات ملكية على أحد بلاغاتك، سيظهر هنا لتتمكن من قبوله أو رفضه.</p>
         </div>
       `;
       return;
@@ -159,34 +167,35 @@ document.addEventListener('DOMContentLoaded', async () => {
     contentEl.innerHTML = incomingClaims
       .map((claim) => {
         const badgeClass = `badge--${claim.status}`;
+        const statusText = CLAIM_STATUS_LABELS[claim.status] || claim.status;
         const actionButtons =
           claim.status === 'pending'
             ? `
               <button type="button" class="btn btn-success btn-sm js-respond-claim" data-id="${claim.id}" data-decision="approved">
-                Approve
+                موافقة
               </button>
               <button type="button" class="btn btn-danger btn-sm js-respond-claim" data-id="${claim.id}" data-decision="rejected">
-                Reject
+                رفض
               </button>
             `
-            : `<span class="mono text-muted">Reviewed</span>`;
+            : `<span class="mono text-muted">تمت المراجعة</span>`;
 
         return `
           <div class="dash-row">
             <div class="dash-row__main">
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                <span class="badge ${badgeClass}">${esc(claim.status)}</span>
-                <span class="mono text-muted">On: ${esc(claim.item_title)}</span>
+                <span class="badge ${badgeClass}">${esc(statusText)}</span>
+                <span class="mono text-muted">على البلاغ: ${esc(claim.item_title)}</span>
               </div>
-              <div style="font-weight: 600;">From: ${esc(claim.claimant_name)}</div>
-              <p class="text-secondary" style="font-size: 0.9rem;">&ldquo;${esc(claim.message)}&rdquo;</p>
-              <div class="mono text-secondary" style="font-size: 0.7rem;">
-                Claimant Contact: ${esc(claim.contact_info)}
+              <div style="font-weight: 700;">مقدّم الطلب: ${esc(claim.claimant_name)}</div>
+              <p class="text-secondary" style="font-size: 0.94rem;">«${esc(claim.message)}»</p>
+              <div class="text-secondary" style="font-size: 0.85rem;">
+                وسيلة التواصل: <span class="mono-num">${esc(claim.contact_info)}</span>
               </div>
             </div>
 
             <div class="dash-row__actions">
-              <a href="item.html?id=${encodeURIComponent(claim.item_id)}" class="btn btn-ghost btn-sm">Open Item</a>
+              <a href="item.html?id=${encodeURIComponent(claim.item_id)}" class="btn btn-ghost btn-sm">فتح البلاغ</a>
               ${actionButtons}
             </div>
           </div>
@@ -213,9 +222,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!outgoingClaims.length) {
       contentEl.innerHTML = `
         <div class="empty-state">
-          <h3>You haven&rsquo;t submitted any claims</h3>
-          <p>Browse the archive to find lost belongings and verify your ownership.</p>
-          <a href="browse.html" class="btn btn-accent">Explore Archive &rarr;</a>
+          <h3>لم ترسل أي طلبات تحقق بعد</h3>
+          <p>تصفح الأرشيف للبحث عن مفقوداتك وإرسال طلب إثبات ملكية.</p>
+          <a href="browse.html" class="btn btn-accent">تصفح الأرشيف &larr;</a>
         </div>
       `;
       return;
@@ -224,12 +233,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     contentEl.innerHTML = outgoingClaims
       .map((claim) => {
         const badgeClass = `badge--${claim.status}`;
+        const statusText = CLAIM_STATUS_LABELS[claim.status] || claim.status;
         const unlockedContact =
           claim.status === 'approved'
             ? `
               <div class="contact-unlocked" style="margin-top: 10px;">
-                <div class="mono" style="color: var(--status-found); margin-bottom: 4px;">Contact Unlocked</div>
-                <div><strong>${esc(claim.owner_name)}</strong> &mdash; ${esc(claim.owner_phone || '')} &middot; ${esc(claim.owner_email || '')}</div>
+                <div class="mono" style="color: var(--status-found); margin-bottom: 4px;">✓ تم فتح بيانات التواصل</div>
+                <div>
+                  <strong>${esc(claim.owner_name)}</strong> &mdash;
+                  <span class="mono-num">${esc(claim.owner_phone || '')}</span> &middot;
+                  <span class="mono-num">${esc(claim.owner_email || '')}</span>
+                </div>
               </div>
             `
             : '';
@@ -238,18 +252,18 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="dash-row">
             <div class="dash-row__main">
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                <span class="badge ${badgeClass}">${esc(claim.status)}</span>
+                <span class="badge ${badgeClass}">${esc(statusText)}</span>
                 <span class="mono text-muted">${esc(claim.item_location)}</span>
               </div>
-              <a href="item.html?id=${encodeURIComponent(claim.item_id)}" style="font-size: 1.1rem; font-weight: 700;">
+              <a href="item.html?id=${encodeURIComponent(claim.item_id)}" style="font-size: 1.12rem; font-weight: 800;">
                 ${esc(claim.item_title)}
               </a>
-              <p class="text-secondary" style="font-size: 0.88rem;">Your proof: &ldquo;${esc(claim.message)}&rdquo;</p>
+              <p class="text-secondary" style="font-size: 0.9rem;">رسالتك: «${esc(claim.message)}»</p>
               ${unlockedContact}
             </div>
 
             <div class="dash-row__actions">
-              <a href="item.html?id=${encodeURIComponent(claim.item_id)}" class="btn btn-ghost btn-sm">View Report &rarr;</a>
+              <a href="item.html?id=${encodeURIComponent(claim.item_id)}" class="btn btn-ghost btn-sm">عرض البلاغ &larr;</a>
             </div>
           </div>
         `;

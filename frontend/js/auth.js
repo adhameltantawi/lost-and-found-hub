@@ -1,6 +1,5 @@
 /**
- * Authentication Page Controller (auth.html)
- * Handles Login, Registration, mode switching, and demo credential quick-fill.
+ * وحدة صفحة تسجيل الدخول وإنشاء الحساب (auth.html)
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -8,7 +7,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const params = new URLSearchParams(window.location.search);
   const nextPage = params.get('next') || 'dashboard.html';
 
-  // Prevent open-redirect: only allow safe relative frontend pages
+  // حماية ضد التحويل لروابط خارجية
   const safeNext = /^[a-zA-Z0-9_-]+\.html(\?[a-zA-Z0-9_=&-]+)?$/.test(nextPage)
     ? nextPage
     : 'dashboard.html';
@@ -34,20 +33,20 @@ document.addEventListener('DOMContentLoaded', async () => {
   loginModeBtn.addEventListener('click', () => setMode('login'));
   regModeBtn.addEventListener('click', () => setMode('register'));
 
-  // Quick-fill demo users for presentation & testing
+  // ملء سريع لحسابات التجربة والمناقشة
   document.getElementById('fill-layla').addEventListener('click', () => {
     setMode('login');
-    document.getElementById('login-email').value = 'layla@trace.local';
+    document.getElementById('login-email').value = 'layla@athar.local';
     document.getElementById('login-password').value = 'demo1234';
   });
 
   document.getElementById('fill-omar').addEventListener('click', () => {
     setMode('login');
-    document.getElementById('login-email').value = 'omar@trace.local';
+    document.getElementById('login-email').value = 'omar@athar.local';
     document.getElementById('login-password').value = 'demo1234';
   });
 
-  // Login submit
+  // تسجيل الدخول
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const errEl = document.getElementById('login-error');
@@ -60,7 +59,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         document.getElementById('login-email').value.trim(),
         document.getElementById('login-password').value
       );
-      TraceUI.showToast('Signed in successfully.', 'success');
+      TraceUI.showToast('تم تسجيل الدخول بنجاح.', 'success');
       setTimeout(() => {
         window.location.href = safeNext;
       }, 400);
@@ -70,7 +69,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
-  // Register submit
+  // إنشاء حساب جديد
   regForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const errEl = document.getElementById('register-error');
@@ -85,7 +84,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         phone: document.getElementById('reg-phone').value.trim(),
         password: document.getElementById('reg-password').value,
       });
-      TraceUI.showToast('Account created! Welcome to TRACE.', 'success');
+      TraceUI.showToast('تم إنشاء حسابك بنجاح! أهلاً بك في أثر.', 'success');
       setTimeout(() => {
         window.location.href = safeNext;
       }, 450);

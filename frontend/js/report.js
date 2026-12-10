@@ -1,6 +1,6 @@
 /**
- * Report Item Page Controller (report.html)
- * Handles report type toggle, image preview, and FormData upload to PHP.
+ * وحدة صفحة نشر البلاغ (report.html)
+ * تدير اختيار نوع البلاغ، معاينة الصورة، وإرسال FormData إلى سيرفر PHP.
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   workspace.style.display = 'grid';
 
-  // Default event date to today
+  // تعيين التاريخ الافتراضي لليوم
   const dateInput = document.getElementById('event_date');
   dateInput.value = new Date().toISOString().split('T')[0];
   dateInput.max = dateInput.value;
@@ -30,12 +30,12 @@ document.addEventListener('DOMContentLoaded', async () => {
       const selectedType = btn.dataset.type;
       typeInput.value = selectedType;
       typeButtons.forEach((b) => b.classList.toggle('active', b === btn));
-      // Verification question is only relevant for Found items
+      // سؤال التحقق يظهر فقط لبلاغات "عثرت على غرض"
       verificationGroup.style.display = selectedType === 'found' ? 'flex' : 'none';
     });
   });
 
-  // Live Image Preview + 3 MB client check
+  // معاينة فورية للصورة والتحقق من الحد الأقصى (٣ ميجابايت)
   const fileInput = document.getElementById('image-input');
   const uploadLabel = document.getElementById('upload-label');
   const previewBox = document.getElementById('upload-preview');
@@ -48,18 +48,18 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (!file) {
       previewBox.style.display = 'none';
-      uploadLabel.textContent = 'Click to select an image file';
+      uploadLabel.textContent = 'اضغط هنا لاختيار صورة من جهازك';
       return;
     }
 
     if (file.size > 3 * 1024 * 1024) {
-      errorEl.textContent = 'Selected image is larger than 3 MB. Please choose a smaller photo.';
+      errorEl.textContent = 'حجم الصورة أكبر من ٣ ميجابايت. يرجى اختيار صورة أصغر.';
       fileInput.value = '';
       previewBox.style.display = 'none';
       return;
     }
 
-    uploadLabel.textContent = `Selected: ${file.name}`;
+    uploadLabel.textContent = `تم اختيار: ${file.name}`;
     const reader = new FileReader();
     reader.onload = (e) => {
       previewImg.src = e.target.result;
@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     reader.readAsDataURL(file);
   });
 
-  // Form submission via FormData (supports image upload + text fields together)
+  // إرسال البيانات والصورة عبر FormData
   const form = document.getElementById('report-form');
   const submitBtn = document.getElementById('report-submit-btn');
 
@@ -76,12 +76,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     e.preventDefault();
     errorEl.textContent = '';
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Publishing...';
+    submitBtn.textContent = 'جارٍ النشر...';
 
     try {
       const formData = new FormData(form);
       const res = await TraceAPI.items.create(formData);
-      TraceUI.showToast('Report published successfully!', 'success');
+      TraceUI.showToast('تم نشر البلاغ بنجاح!', 'success');
 
       setTimeout(() => {
         window.location.href = `item.html?id=${encodeURIComponent(res.data.item.id)}`;
@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch (err) {
       errorEl.textContent = err.message;
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Publish Report →';
+      submitBtn.textContent = 'نشر البلاغ ←';
     }
   });
 });

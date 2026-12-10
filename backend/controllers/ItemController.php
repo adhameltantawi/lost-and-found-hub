@@ -9,13 +9,13 @@ declare(strict_types=1);
 class ItemController
 {
     private const ALLOWED_CATEGORIES = [
-        'Electronics',
-        'Wallets & IDs',
-        'Keys',
-        'Bags',
-        'Accessories',
-        'Documents',
-        'Other',
+        'إلكترونيات',
+        'محافظ وبطاقات',
+        'مفاتيح',
+        'حقائب',
+        'إكسسوارات',
+        'مستندات',
+        'أخرى',
     ];
 
     public static function stats(PDO $pdo): void
@@ -47,12 +47,12 @@ class ItemController
     public static function show(PDO $pdo, int $id): void
     {
         if ($id <= 0) {
-            jsonError('Invalid item ID.', 400);
+            jsonError('رقم البلاغ غير صالح.', 400);
         }
 
         $item = ItemModel::findById($pdo, $id);
         if ($item === null) {
-            jsonError('Item report not found.', 404);
+            jsonError('لم يتم العثور على هذا البلاغ.', 404);
         }
 
         $currentUser      = getCurrentUser();
@@ -85,28 +85,32 @@ class ItemController
         $description = cleanString($data, 'description', 1500);
         $question    = cleanString($data, 'verification_question', 250);
 
+        $len = static function (string $str): int {
+            return function_exists('mb_strlen') ? mb_strlen($str, 'UTF-8') : strlen($str);
+        };
+
         $errors = [];
         if (!in_array($type, ['found', 'lost'], true)) {
-            $errors['type'] = 'Report type must be Found or Lost.';
+            $errors['type'] = 'يرجى تحديد نوع البلاغ (تم العثور عليه أو مفقود).';
         }
-        if (strlen($title) < 3) {
-            $errors['title'] = 'Title must be at least 3 characters.';
+        if ($len($title) < 3) {
+            $errors['title'] = 'يجب أن يحتوي عنوان الغرض على ٣ أحرف على الأقل.';
         }
         if (!in_array($category, self::ALLOWED_CATEGORIES, true)) {
-            $errors['category'] = 'Please select a valid category.';
+            $errors['category'] = 'يرجى اختيار تصنيف صحيح.';
         }
-        if (strlen($location) < 2) {
-            $errors['location'] = 'Please provide where the item was found or lost.';
+        if ($len($location) < 2) {
+            $errors['location'] = 'يرجى كتابة المكان الذي فُقد أو وُجد فيه الغرض.';
         }
         if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $eventDate)) {
-            $errors['event_date'] = 'Please select a valid date.';
+            $errors['event_date'] = 'يرجى اختيار تاريخ صحيح.';
         }
-        if (strlen($description) < 10) {
-            $errors['description'] = 'Please add a short description (at least 10 characters).';
+        if ($len($description) < 10) {
+            $errors['description'] = 'يرجى كتابة وصف مختصر (١٠ أحرف على الأقل).';
         }
 
         if (!empty($errors)) {
-            jsonError('Please complete all required fields.', 422, $errors);
+            jsonError('يرجى استكمال جميع الحقول المطلوبة بشكل صحيح.', 422, $errors);
         }
 
         // Handle optional image upload
@@ -125,7 +129,7 @@ class ItemController
         ]);
 
         $created = ItemModel::findById($pdo, $newId);
-        jsonSuccess(['item' => $created], 'Report published successfully.', 201);
+        jsonSuccess(['item' => $created], 'تم نشر البلاغ بنجاح.', 201);
     }
 
     public static function updateStatus(PDO $pdo): void
@@ -136,20 +140,21 @@ class ItemController
         $status = cleanString($data, 'status', 20);
 
         if ($id <= 0 || !in_array($status, ['open', 'returned'], true)) {
-            jsonError('Invalid item ID or status.', 400);
+            jsonError('بيانات تحديث الحالة غير صالحة.', 400);
         }
 
         $item = ItemModel::findById($pdo, $id);
         if ($item === null) {
-            jsonError('Item not found.', 404);
+            jsonError('لم يتم العثور على هذا البلاغ.', 404);
         }
 
         if ((int) $item['user_id'] !== $user['id']) {
-            jsonError('You can only update your own reports.', 403);
+            jsonError('يمكنك تعديل بلاغاتك الخاصة فقط.', 403);
         }
 
         ItemModel::updateStatus($pdo, $id, $status);
-        jsonSuccess(['id' => $id, 'status' => $status], 'Item status updated.');
+        $msg = $status === 'returned' ? 'تم تحديث الحالة إلى: تم التسليم.' : 'تم إعادة فتح البلاغ.';
+        jsonSuccess(['id' => $id, 'status' => $status], $msg);
     }
 
     public static function delete(PDO $pdo): void
@@ -159,16 +164,16 @@ class ItemController
         $id   = (int) ($data['id'] ?? 0);
 
         if ($id <= 0) {
-            jsonError('Invalid item ID.', 400);
+            jsonError('رقم البلاغ غير صالح.', 400);
         }
 
         $item = ItemModel::findById($pdo, $id);
         if ($item === null) {
-            jsonError('Item not found.', 404);
+            jsonError('لم يتم العثور على هذا البلاغ.', 404);
         }
 
         if ((int) $item['user_id'] !== $user['id']) {
-            jsonError('You can only delete your own reports.', 403);
+            jsonError('يمكنك حذف بلاغاتك الخاصة فقط.', 403);
         }
 
         // Remove user-uploaded image file from disk (preserve seeded sample images)
@@ -180,6 +185,6 @@ class ItemController
         }
 
         ItemModel::delete($pdo, $id);
-        jsonSuccess(['id' => $id], 'Report deleted successfully.');
+        jsonSuccess(['id' => $id], 'تم حذف البلاغ بنجاح.');
     }
 }

@@ -86,7 +86,7 @@ function requireAuth(): array
 {
     $user = getCurrentUser();
     if ($user === null) {
-        jsonError('Please sign in to perform this action.', 401);
+        jsonError('يرجى تسجيل الدخول أولاً لتنفيذ هذا الإجراء.', 401);
     }
     return $user;
 }

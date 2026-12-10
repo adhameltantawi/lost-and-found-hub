@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Archive — TRACE. Lost &amp; Found</title>
+  <title>الأرشيف — أثر. للمفقودات والموجودات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
@@ -15,22 +15,22 @@
 <body>
   <header class="navbar">
     <div class="container navbar__inner">
-      <a href="index.html" class="brand">TRACE<span class="accent-dot accent-dot--sm"></span></a>
+      <a href="index.html" class="brand">أثر<span class="accent-dot accent-dot--sm"></span></a>
 
-      <nav aria-label="Primary navigation">
+      <nav aria-label="القائمة الرئيسية">
         <ul class="nav-links" id="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="browse.html" class="active">Archive</a></li>
-          <li><a href="report.html">Report</a></li>
-          <li><a href="index.html#how-it-works">How It Works</a></li>
-          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="browse.html" class="active">الأرشيف</a></li>
+          <li><a href="report.html">أبلغ عن غرض</a></li>
+          <li><a href="index.html#how-it-works">كيف تعمل المنصة</a></li>
+          <li><a href="dashboard.html">لوحة التحكم</a></li>
         </ul>
       </nav>
 
       <div class="nav-right">
-        <span class="nav-clock" id="nav-clock">LOC 00:00:00</span>
+        <span class="nav-clock" id="nav-clock">00:00:00</span>
         <div class="nav-auth-slot" id="nav-auth-slot"></div>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <button class="nav-toggle" id="nav-toggle" aria-label="فتح القائمة" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="3" y1="7" x2="21" y2="7"></line>
             <line x1="3" y1="17" x2="21" y2="17"></line>
@@ -44,52 +44,52 @@
     <section class="page-header">
       <div class="container page-header__inner">
         <div>
-          <div class="section-meta"><span>[01]</span> &mdash; Public Registry</div>
-          <h1 class="page-header__title">Browse archive<span class="accent-dot"></span></h1>
+          <div class="section-meta"><span>[01]</span> السجل العام</div>
+          <h1 class="page-header__title">تصفح الأرشيف<span class="accent-dot"></span></h1>
         </div>
-        <a href="report.html" class="btn btn-accent">Report an Item +</a>
+        <a href="report.html" class="btn btn-accent">أبلغ عن غرض +</a>
       </div>
     </section>
 
     <section class="container">
-      <!-- Live Search & Filter Controls -->
+      <!-- شريط البحث والفلترة -->
       <div class="filters-bar">
         <input
           type="search"
           id="filter-search"
           class="form-control"
-          placeholder="Search by item name, location, or description..."
-          aria-label="Search reports"
+          placeholder="ابحث باسم الغرض، المكان، أو الوصف..."
+          aria-label="البحث في البلاغات"
         >
 
-        <select id="filter-category" class="form-control" aria-label="Filter by category">
-          <option value="all">All Categories</option>
-          <option value="Electronics">Electronics</option>
-          <option value="Wallets & IDs">Wallets &amp; IDs</option>
-          <option value="Keys">Keys</option>
-          <option value="Bags">Bags</option>
-          <option value="Accessories">Accessories</option>
-          <option value="Documents">Documents</option>
-          <option value="Other">Other</option>
+        <select id="filter-category" class="form-control" aria-label="التصنيف">
+          <option value="all">كل التصنيفات</option>
+          <option value="إلكترونيات">إلكترونيات</option>
+          <option value="محافظ وبطاقات">محافظ وبطاقات</option>
+          <option value="مفاتيح">مفاتيح</option>
+          <option value="حقائب">حقائب</option>
+          <option value="إكسسوارات">إكسسوارات</option>
+          <option value="مستندات">مستندات</option>
+          <option value="أخرى">أخرى</option>
         </select>
 
-        <select id="filter-status" class="form-control" aria-label="Filter by status">
-          <option value="all">All Statuses</option>
-          <option value="open">Open Only</option>
-          <option value="returned">Returned</option>
+        <select id="filter-status" class="form-control" aria-label="الحالة">
+          <option value="all">كل الحالات</option>
+          <option value="open">البلاغات المفتوحة فقط</option>
+          <option value="returned">تم تسليمها</option>
         </select>
 
-        <div class="filter-tabs" role="tablist" aria-label="Report type">
-          <button type="button" class="filter-tab active" data-type="all">All</button>
-          <button type="button" class="filter-tab" data-type="found">Found</button>
-          <button type="button" class="filter-tab" data-type="lost">Lost</button>
+        <div class="filter-tabs" role="tablist" aria-label="نوع البلاغ">
+          <button type="button" class="filter-tab active" data-type="all">الكل</button>
+          <button type="button" class="filter-tab" data-type="found">موجودات</button>
+          <button type="button" class="filter-tab" data-type="lost">مفقودات</button>
         </div>
       </div>
 
       <div class="results-meta">
-        <span id="results-count">Loading archive...</span>
+        <span id="results-count">جارٍ تحميل الأرشيف...</span>
         <button type="button" id="reset-filters-btn" class="mono text-secondary" style="display: none;">
-          Reset Filters &times;
+          إعادة تعيين الفلاتر &times;
         </button>
       </div>
 
@@ -103,8 +103,8 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <a href="index.html" class="brand">TRACE<span class="accent-dot accent-dot--sm"></span></a>
-      <p class="footer__meta">Public Lost &amp; Found Platform &mdash; Separated Frontend &amp; PHP REST Backend</p>
+      <a href="index.html" class="brand">أثر<span class="accent-dot accent-dot--sm"></span></a>
+      <p class="footer__meta">منصة أثر للمفقودات والموجودات &mdash; واجهة منفصلة عن سيرفر PHP REST API</p>
     </div>
   </footer>
 

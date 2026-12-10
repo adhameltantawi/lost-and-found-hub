@@ -1,13 +1,13 @@
 /**
- * TRACE. Shared UI Helpers
- * Handles XSS-safe escaping, live navbar clock, auth state bar, item card rendering, and toasts.
+ * أثر. — أدوات الواجهة المشتركة
+ * تشمل الحماية من XSS، الساعة الحية، حالة تسجيل الدخول في الشريط العلوي، كروت البلاغات، والتنبيهات.
  */
 
 window.TraceUI = (function () {
   let currentUser = null;
 
   /**
-   * Escapes HTML special characters to prevent XSS attacks whenever rendering user text.
+   * تنظيف النصوص قبل عرضها في HTML للحماية من هجمات XSS.
    */
   function escapeHtml(value) {
     return String(value ?? '')
@@ -19,19 +19,21 @@ window.TraceUI = (function () {
   }
 
   /**
-   * Formats YYYY-MM-DD into a clean editorial date like "08 DEC 2026".
+   * تنسيق التاريخ بالعربية مثل "١٠ ديسمبر ٢٠٢٦".
    */
   function formatDate(dateStr) {
     if (!dateStr) return '—';
     const d = new Date(dateStr.includes('T') ? dateStr : `${dateStr}T00:00:00`);
     if (Number.isNaN(d.getTime())) return dateStr;
-    return d
-      .toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
-      .toUpperCase();
+    return d.toLocaleDateString('ar-EG', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
   }
 
   /**
-   * Displays a clean floating toast message in the bottom-right corner.
+   * عرض إشعار عائم في أسفل يسار الشاشة.
    */
   function showToast(message, type = 'info') {
     let container = document.querySelector('.toast-container');
@@ -55,7 +57,7 @@ window.TraceUI = (function () {
   }
 
   /**
-   * Live digital clock in the navbar (echoing the OBSCURA reference top bar).
+   * ساعة رقمية حية في الشريط العلوي.
    */
   function initClock() {
     const el = document.getElementById('nav-clock');
@@ -63,8 +65,7 @@ window.TraceUI = (function () {
 
     const tick = () => {
       const now = new Date();
-      const time = now.toLocaleTimeString('en-GB', { hour12: false });
-      el.textContent = `LOC ${time}`;
+      el.textContent = now.toLocaleTimeString('en-GB', { hour12: false });
     };
 
     tick();
@@ -72,7 +73,7 @@ window.TraceUI = (function () {
   }
 
   /**
-   * Mobile hamburger toggle.
+   * زر فتح القائمة على شاشات الموبايل.
    */
   function initMobileNav() {
     const toggle = document.getElementById('nav-toggle');
@@ -86,7 +87,7 @@ window.TraceUI = (function () {
   }
 
   /**
-   * Loads current PHP session user and renders either Sign In button or User + Sign Out.
+   * جلب بيانات المستخدم الحالي من جلسة PHP وتحديث أزرار الشريط العلوي.
    */
   async function initAuthNav() {
     const slot = document.getElementById('nav-auth-slot');
@@ -102,18 +103,18 @@ window.TraceUI = (function () {
     if (currentUser) {
       const firstName = escapeHtml(currentUser.full_name.split(' ')[0]);
       slot.innerHTML = `
-        <a href="dashboard.html" class="status-pill" title="Open your dashboard">
+        <a href="dashboard.html" class="status-pill" title="الانتقال إلى لوحة التحكم">
           <span class="live-dot"></span>
-          <span>${firstName}</span>
+          <span>مرحباً، ${firstName}</span>
         </a>
-        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Sign Out</button>
+        <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">خروج</button>
       `;
 
       const logoutBtn = document.getElementById('logout-btn');
       logoutBtn.addEventListener('click', async () => {
         try {
           await TraceAPI.auth.logout();
-          showToast('Signed out successfully.', 'info');
+          showToast('تم تسجيل الخروج بنجاح.', 'info');
           setTimeout(() => {
             window.location.href = 'index.html';
           }, 400);
@@ -123,7 +124,7 @@ window.TraceUI = (function () {
       });
     } else {
       slot.innerHTML = `
-        <a href="auth.html" class="btn btn-accent btn-sm">Sign In</a>
+        <a href="auth.html" class="btn btn-accent btn-sm">تسجيل الدخول</a>
       `;
     }
 
@@ -131,15 +132,15 @@ window.TraceUI = (function () {
   }
 
   /**
-   * Renders a single editorial Item Card (used on Home & Browse pages).
+   * بناء كارت عنصر مفقود أو موجود (يُستخدم في الرئيسية والأرشيف).
    */
   function renderItemCard(item) {
     const imgUrl = TraceAPI.getImageUrl(item.image_path);
     const typeClass = item.type === 'found' ? 'badge--found' : 'badge--lost';
-    const typeLabel = item.type === 'found' ? 'Found' : 'Lost';
+    const typeLabel = item.type === 'found' ? 'تم العثور عليه' : 'مفقود';
     const returnedBadge =
       item.status === 'returned'
-        ? '<span class="badge badge--returned">Returned</span>'
+        ? '<span class="badge badge--returned">تم التسليم</span>'
         : '';
 
     return `
@@ -162,16 +163,13 @@ window.TraceUI = (function () {
           <p class="item-card__desc">${escapeHtml(item.description)}</p>
           <div class="item-card__footer">
             <span class="item-card__location">${escapeHtml(item.location)}</span>
-            <span class="item-card__arrow" aria-hidden="true">&rarr;</span>
+            <span class="item-card__arrow" aria-hidden="true">&larr;</span>
           </div>
         </div>
       </a>
     `;
   }
 
-  /**
-   * Shared page bootstrapper called by every page.
-   */
   async function boot() {
     initClock();
     initMobileNav();

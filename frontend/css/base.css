@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Base Reset & Editorial Typography
+   Base Reset & Arabic Editorial Typography (RTL)
    ========================================================================== */
 
 *,
@@ -26,8 +26,10 @@ body {
   flex-direction: column;
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  line-height: 1.6;
+  line-height: 1.7;
   overflow-x: hidden;
+  direction: rtl;
+  text-align: right;
 }
 
 main {
@@ -66,45 +68,55 @@ button {
   padding: 0 28px;
 }
 
-/* Signature Typography Helpers */
+/* Editorial Metadata & Index Labels */
 .mono {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.mono-num {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 500;
+  direction: ltr;
+  display: inline-block;
 }
 
 .mono-index {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.8rem;
+  font-weight: 600;
   color: var(--accent);
+  direction: ltr;
+  display: inline-block;
 }
 
 .accent-dot {
   display: inline-block;
-  width: 0.2em;
-  height: 0.2em;
+  width: 0.18em;
+  height: 0.18em;
+  border-radius: 2px;
   background-color: var(--accent);
-  margin-left: 0.08em;
+  margin-inline-start: 0.12em;
   vertical-align: baseline;
 }
 
 .accent-dot--sm {
-  width: 5px;
-  height: 5px;
-  margin-left: 6px;
+  width: 6px;
+  height: 6px;
+  margin-inline-start: 5px;
 }
 
-/* Editorial Section Header (matches OBSCURA "What we do." layout) */
+/* Editorial Section Header */
 .section {
-  padding: 96px 0;
+  padding: 88px 0;
   border-top: 1px solid var(--border-subtle);
 }
 
 .section--compact {
-  padding: 56px 0;
+  padding: 52px 0;
 }
 
 .section-header {
@@ -112,29 +124,30 @@ button {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 52px;
+  margin-bottom: 48px;
   flex-wrap: wrap;
 }
 
 .section-title {
-  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-size: clamp(2rem, 4.2vw, 3.3rem);
   font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.02;
+  line-height: 1.2;
   color: var(--text-primary);
 }
 
 .section-meta {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+  font-weight: 600;
   color: var(--text-secondary);
 }
 
 .section-meta span {
+  font-family: var(--font-mono);
   color: var(--accent);
-  margin-right: 6px;
+  direction: ltr;
 }
 
 .text-secondary {
@@ -160,6 +173,6 @@ button {
   }
 
   .section {
-    padding: 64px 0;
+    padding: 56px 0;
   }
 }

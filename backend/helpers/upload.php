@@ -9,7 +9,6 @@ declare(strict_types=1);
 /**
  * Handles an optional uploaded image from $_FILES.
  * Returns the generated safe filename (e.g., "item_a1b2c3d4.jpg") or null if no file was sent.
- * Calls jsonError() immediately if the uploaded file is invalid.
  */
 function handleImageUpload(string $fieldName = 'image'): ?string
 {
@@ -20,19 +19,19 @@ function handleImageUpload(string $fieldName = 'image'): ?string
     $file = $_FILES[$fieldName];
 
     if ($file['error'] !== UPLOAD_ERR_OK) {
-        jsonError('Image upload failed. Please try a smaller file.', 400);
+        jsonError('فشل رفع الصورة. يرجى المحاولة بصورة أصغر حجماً.', 400);
     }
 
     // 1. Limit file size to 3 MB
     $maxBytes = 3 * 1024 * 1024;
     if ($file['size'] > $maxBytes) {
-        jsonError('Image must be 3 MB or smaller.', 400);
+        jsonError('يجب ألا يتجاوز حجم الصورة ٣ ميجابايت.', 400);
     }
 
     // 2. Verify actual image bytes (not just filename extension)
     $imageInfo = @getimagesize($file['tmp_name']);
     if ($imageInfo === false) {
-        jsonError('Uploaded file is not a valid image.', 400);
+        jsonError('الملف المرفوع ليس صورة صالحة.', 400);
     }
 
     // 3. Map allowed image MIME types to safe extensions
@@ -44,7 +43,7 @@ function handleImageUpload(string $fieldName = 'image'): ?string
 
     $mime = $imageInfo['mime'] ?? '';
     if (!isset($allowedMimeTypes[$mime])) {
-        jsonError('Only JPG, PNG, and WEBP images are allowed.', 400);
+        jsonError('يُسمح فقط بصور JPG و PNG و WEBP.', 400);
     }
 
     $uploadDir = dirname(__DIR__) . '/uploads';
@@ -58,7 +57,7 @@ function handleImageUpload(string $fieldName = 'image'): ?string
     $target    = $uploadDir . '/' . $safeName;
 
     if (!move_uploaded_file($file['tmp_name'], $target)) {
-        jsonError('Could not save uploaded image on server.', 500);
+        jsonError('تعذر حفظ الصورة على السيرفر.', 500);
     }
 
     return $safeName;

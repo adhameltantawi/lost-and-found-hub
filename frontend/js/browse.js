@@ -1,6 +1,6 @@
 /**
- * Browse Archive Page Controller (browse.html)
- * Handles live keyword search, type tabs, category/status filters, and card rendering.
+ * وحدة صفحة الأرشيف (browse.html)
+ * تدير البحث الفوري، أزرار النوع، فلتر التصنيف والحالة، وعرض الكروت.
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     status: 'all',
   };
 
-  // Support deep links such as browse.html?type=found
+  // دعم الروابط المباشرة مثل browse.html?type=found
   const urlParams = new URLSearchParams(window.location.search);
   if (['found', 'lost'].includes(urlParams.get('type'))) {
     state.type = urlParams.get('type');
@@ -39,20 +39,20 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   async function fetchAndRender() {
     resetBtn.style.display = hasActiveFilters() ? 'inline' : 'none';
-    countLabel.textContent = 'Searching archive...';
+    countLabel.textContent = 'جارٍ البحث في الأرشيف...';
 
     try {
       const res = await TraceAPI.items.list(state);
       const items = res.data.items;
 
-      countLabel.textContent = `Showing ${items.length} report${items.length === 1 ? '' : 's'}`;
+      countLabel.textContent = `تم العثور على ${items.length} بلاغ`;
 
       if (!items.length) {
         grid.innerHTML = `
           <div class="empty-state" style="grid-column: 1 / -1;">
-            <h3>No matching reports found</h3>
-            <p>Try adjusting your filters or post a new notice so others can help.</p>
-            <a href="report.html" class="btn btn-accent">Report an Item +</a>
+            <h3>لا توجد نتائج مطابقة للبحث</h3>
+            <p>جرّب تعديل كلمات البحث أو الفلاتر، أو انشر بلاغاً جديداً ليساعدك الآخرون.</p>
+            <a href="report.html" class="btn btn-accent">أبلغ عن غرض +</a>
           </div>
         `;
         return;
@@ -60,17 +60,16 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       grid.innerHTML = items.map(TraceUI.renderItemCard).join('');
     } catch (err) {
-      countLabel.textContent = 'Failed to load archive';
+      countLabel.textContent = 'فشل تحميل الأرشيف';
       grid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
-          <h3>Connection Error</h3>
+          <h3>خطأ في الاتصال</h3>
           <p>${TraceUI.escapeHtml(err.message)}</p>
         </div>
       `;
     }
   }
 
-  // Debounced live search so we don't fire a fetch on every single keystroke
   let debounceTimer;
   searchInput.addEventListener('input', (e) => {
     clearTimeout(debounceTimer);

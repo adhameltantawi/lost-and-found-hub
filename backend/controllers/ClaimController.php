@@ -32,38 +32,40 @@ class ClaimController
         $message     = cleanString($data, 'message', 1000);
         $contactInfo = cleanString($data, 'contact_info', 150);
 
+        $msgLen = function_exists('mb_strlen') ? mb_strlen($message, 'UTF-8') : strlen($message);
+
         if ($itemId <= 0) {
-            jsonError('Invalid item ID.', 400);
+            jsonError('رقم البلاغ غير صالح.', 400);
         }
-        if (strlen($message) < 8) {
-            jsonError('Please provide enough detail to verify ownership (at least 8 characters).', 422);
+        if ($msgLen < 8) {
+            jsonError('يرجى كتابة تفاصيل كافية لإثبات الملكية (٨ أحرف على الأقل).', 422);
         }
         if (strlen($contactInfo) < 5) {
-            jsonError('Please provide your phone number or email so the poster can reach you.', 422);
+            jsonError('يرجى إدخال وسيلة تواصل (رقم الهاتف أو البريد الإلكتروني).', 422);
         }
 
         $item = ItemModel::findById($pdo, $itemId);
         if ($item === null) {
-            jsonError('Item report not found.', 404);
+            jsonError('لم يتم العثور على هذا البلاغ.', 404);
         }
 
         if ($item['status'] !== 'open') {
-            jsonError('This item has already been marked as returned.', 400);
+            jsonError('تم تسليم هذا الغرض وإغلاق البلاغ بالفعل.', 400);
         }
 
         if ((int) $item['user_id'] === $user['id']) {
-            jsonError('You cannot submit a claim on your own report.', 400);
+            jsonError('لا يمكنك إرسال طلب إثبات ملكية على بلاغ قمت بنشره بنفسك.', 400);
         }
 
         if (ClaimModel::hasActiveClaim($pdo, $itemId, $user['id'])) {
-            jsonError('You have already submitted an active claim for this item.', 409);
+            jsonError('لقد أرسلت طلباً قائماً بالفعل لهذا الغرض.', 409);
         }
 
         $claimId = ClaimModel::create($pdo, $itemId, $user['id'], $message, $contactInfo);
 
         jsonSuccess(
             ['claim_id' => $claimId],
-            'Claim submitted. The poster will review your verification details.',
+            'تم إرسال طلب التحقق بنجاح، وبانتظار مراجعة صاحب البلاغ.',
             201
         );
     }
@@ -76,23 +78,23 @@ class ClaimController
         $decision = cleanString($data, 'decision', 20);
 
         if ($claimId <= 0 || !in_array($decision, ['approved', 'rejected'], true)) {
-            jsonError('Invalid claim ID or decision.', 400);
+            jsonError('بيانات الطلب أو القرار غير صالحة.', 400);
         }
 
         $claim = ClaimModel::findById($pdo, $claimId);
         if ($claim === null) {
-            jsonError('Claim not found.', 404);
+            jsonError('لم يتم العثور على طلب التحقق.', 404);
         }
 
         if ((int) $claim['item_owner_id'] !== $user['id']) {
-            jsonError('Only the item poster can approve or reject claims.', 403);
+            jsonError('فقط صاحب البلاغ يمكنه قبول أو رفض الطلبات الواردة عليه.', 403);
         }
 
         ClaimModel::updateStatus($pdo, $claimId, $decision);
 
         $msg = $decision === 'approved'
-            ? 'Claim approved! Contact details are now unlocked for both sides.'
-            : 'Claim rejected.';
+            ? 'تمت الموافقة على الطلب! أصبحت بيانات التواصل متاحة للطرفين الآن.'
+            : 'تم رفض طلب التحقق.';
 
         jsonSuccess(['claim_id' => $claimId, 'status' => $decision], $msg);
     }

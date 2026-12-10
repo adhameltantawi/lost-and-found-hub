@@ -1,5 +1,5 @@
 /**
- * Single Item Detail & Ownership Claim Page Controller (item.html)
+ * وحدة صفحة تفاصيل البلاغ وطلب إثبات الملكية (item.html)
  */
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -11,9 +11,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (!itemId) {
     root.innerHTML = `
       <div class="empty-state" style="margin: 48px 0;">
-        <h3>Report not specified</h3>
-        <p>Select an item from the archive to inspect its details.</p>
-        <a href="browse.html" class="btn btn-accent">Open Archive &rarr;</a>
+        <h3>لم يتم تحديد البلاغ</h3>
+        <p>اختر أحد البلاغات من الأرشيف لعرض تفاصيله.</p>
+        <a href="browse.html" class="btn btn-accent">تصفح الأرشيف &larr;</a>
       </div>
     `;
     return;
@@ -23,14 +23,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     try {
       const res = await TraceAPI.items.get(itemId);
       const item = res.data.item;
-      document.title = `${item.title} — TRACE.`;
+      document.title = `${item.title} — أثر.`;
       renderDetail(item, user);
     } catch (err) {
       root.innerHTML = `
         <div class="empty-state" style="margin: 48px 0;">
-          <h3>Report unavailable</h3>
+          <h3>البلاغ غير متاح</h3>
           <p>${TraceUI.escapeHtml(err.message)}</p>
-          <a href="browse.html" class="btn btn-accent">Back to Archive</a>
+          <a href="browse.html" class="btn btn-accent">العودة إلى الأرشيف</a>
         </div>
       `;
     }
@@ -40,11 +40,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     const esc = TraceUI.escapeHtml;
     const imgUrl = TraceAPI.getImageUrl(item.image_path);
     const typeClass = item.type === 'found' ? 'badge--found' : 'badge--lost';
-    const typeLabel = item.type === 'found' ? 'Found Item' : 'Lost Notice';
+    const typeLabel = item.type === 'found' ? 'تم العثور عليه' : 'بلاغ مفقود';
     const statusBadge =
       item.status === 'returned'
-        ? '<span class="badge badge--returned">Returned</span>'
-        : '<span class="badge badge--pending">Open</span>';
+        ? '<span class="badge badge--returned">تم التسليم</span>'
+        : '<span class="badge badge--pending">مفتوح</span>';
 
     root.innerHTML = `
       <div class="detail-layout">
@@ -59,35 +59,35 @@ document.addEventListener('DOMContentLoaded', async () => {
         </div>
 
         <div>
-          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
             <span class="badge ${typeClass}">${typeLabel}</span>
             ${statusBadge}
-            <span class="mono text-muted">ID #${String(item.id).padStart(4, '0')}</span>
+            <span class="mono-num text-muted">#${String(item.id).padStart(4, '0')}</span>
           </div>
 
-          <h1 style="font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; margin-bottom: 16px;">
+          <h1 style="font-size: clamp(1.75rem, 3.2vw, 2.45rem); font-weight: 800; line-height: 1.25; margin-bottom: 14px;">
             ${esc(item.title)}
           </h1>
 
-          <p class="text-secondary" style="font-size: 0.98rem; line-height: 1.7;">
+          <p class="text-secondary" style="font-size: 1rem; line-height: 1.8;">
             ${esc(item.description)}
           </p>
 
           <div class="detail-meta-grid">
             <div class="detail-meta-item">
-              <span>Category</span>
+              <span>التصنيف</span>
               <strong>${esc(item.category)}</strong>
             </div>
             <div class="detail-meta-item">
-              <span>Date ${item.type === 'found' ? 'Found' : 'Lost'}</span>
+              <span>تاريخ ${item.type === 'found' ? 'العثور' : 'الفقد'}</span>
               <strong>${TraceUI.formatDate(item.event_date)}</strong>
             </div>
             <div class="detail-meta-item">
-              <span>Location</span>
+              <span>المكان</span>
               <strong>${esc(item.location)}</strong>
             </div>
             <div class="detail-meta-item">
-              <span>Reported By</span>
+              <span>صاحب البلاغ</span>
               <strong>${esc(item.reporter_name)}</strong>
             </div>
           </div>
@@ -104,29 +104,29 @@ document.addEventListener('DOMContentLoaded', async () => {
     const esc = TraceUI.escapeHtml;
     const panel = document.getElementById('action-panel');
 
-    // Case 1: Logged-in user owns this report
+    // الحالة ١: المستخدم الحالي هو صاحب البلاغ
     if (item.is_owner) {
       const nextStatus = item.status === 'open' ? 'returned' : 'open';
-      const toggleLabel = item.status === 'open' ? 'Mark as Returned' : 'Reopen Report';
+      const toggleLabel = item.status === 'open' ? 'تحديد كـ «تم التسليم»' : 'إعادة فتح البلاغ';
 
       panel.innerHTML = `
         <div class="detail-panel">
-          <div class="mono-index" style="margin-bottom: 8px;">[YOUR REPORT]</div>
-          <p class="text-secondary" style="font-size: 0.9rem; margin-bottom: 18px;">
-            This report currently has <strong>${item.claims_count}</strong> claim request${Number(item.claims_count) === 1 ? '' : 's'}.
+          <div class="mono-index" style="margin-bottom: 8px;">[بلاغك الخاص]</div>
+          <p class="text-secondary" style="font-size: 0.94rem; margin-bottom: 18px;">
+            يوجد حالياً <strong>${item.claims_count}</strong> طلب تحقق على هذا البلاغ.
           </p>
           <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="dashboard.html" class="btn btn-accent btn-sm">Review Claims</a>
+            <a href="dashboard.html" class="btn btn-accent btn-sm">مراجعة الطلبات</a>
             <button type="button" id="toggle-status-btn" class="btn btn-success btn-sm">${toggleLabel}</button>
-            <button type="button" id="delete-item-btn" class="btn btn-danger btn-sm">Delete Report</button>
+            <button type="button" id="delete-item-btn" class="btn btn-danger btn-sm">حذف البلاغ</button>
           </div>
         </div>
       `;
 
       document.getElementById('toggle-status-btn').addEventListener('click', async () => {
         try {
-          await TraceAPI.items.updateStatus(item.id, nextStatus);
-          TraceUI.showToast(`Report marked as ${nextStatus}.`, 'success');
+          const res = await TraceAPI.items.updateStatus(item.id, nextStatus);
+          TraceUI.showToast(res.message, 'success');
           loadItem();
         } catch (err) {
           TraceUI.showToast(err.message, 'error');
@@ -134,10 +134,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
 
       document.getElementById('delete-item-btn').addEventListener('click', async () => {
-        if (!window.confirm('Are you sure you want to permanently delete this report?')) return;
+        if (!window.confirm('هل أنت متأكد من حذف هذا البلاغ نهائياً؟')) return;
         try {
           await TraceAPI.items.remove(item.id);
-          TraceUI.showToast('Report deleted.', 'info');
+          TraceUI.showToast('تم حذف البلاغ بنجاح.', 'info');
           setTimeout(() => {
             window.location.href = 'browse.html';
           }, 500);
@@ -149,75 +149,75 @@ document.addEventListener('DOMContentLoaded', async () => {
       return;
     }
 
-    // Case 2: Item is already returned
+    // الحالة ٢: تم تسليم الغرض وإغلاق البلاغ
     if (item.status === 'returned') {
       panel.innerHTML = `
         <div class="detail-panel">
-          <div class="mono text-secondary" style="margin-bottom: 6px;">[CLOSED RECORD]</div>
-          <p class="text-secondary" style="font-size: 0.92rem;">
-            This item has already been reunited with its owner and closed in the archive.
+          <div class="mono text-secondary" style="margin-bottom: 6px;">[بلاغ مغلق]</div>
+          <p class="text-secondary" style="font-size: 0.95rem;">
+            تم تسليم هذا الغرض بنجاح إلى صاحبه وأُغلق البلاغ في الأرشيف.
           </p>
         </div>
       `;
       return;
     }
 
-    // Case 3: Viewer has an approved claim -> Contact Details Unlocked!
+    // الحالة ٣: المستخدم لديه طلب موافق عليه -> إظهار بيانات التواصل!
     if (item.has_approved_claim) {
       panel.innerHTML = `
         <div class="detail-panel">
-          <div class="mono" style="color: var(--status-found); margin-bottom: 6px;">[CLAIM APPROVED]</div>
-          <h3 style="margin-bottom: 8px;">Contact details unlocked</h3>
-          <p class="text-secondary" style="font-size: 0.9rem;">
-            The reporter approved your verification. Reach out directly to arrange a safe handover:
+          <div class="mono" style="color: var(--status-found); margin-bottom: 6px;">✓ تمت الموافقة على طلبك</div>
+          <h3 style="margin-bottom: 6px;">بيانات التواصل متاحة الآن</h3>
+          <p class="text-secondary" style="font-size: 0.92rem;">
+            وافق صاحب البلاغ على إثبات الملكية الخاص بك. يمكنك التواصل معه مباشرة لتنسيق التسليم الآمن:
           </p>
           <div class="contact-unlocked">
-            <div style="margin-bottom: 6px;"><strong>Name:</strong> ${esc(item.reporter_name)}</div>
-            <div style="margin-bottom: 6px;"><strong>Phone:</strong> ${esc(item.reporter_phone || '—')}</div>
-            <div><strong>Email:</strong> ${esc(item.reporter_email || '—')}</div>
+            <div style="margin-bottom: 6px;"><strong>الاسم:</strong> ${esc(item.reporter_name)}</div>
+            <div style="margin-bottom: 6px;"><strong>رقم الهاتف:</strong> <span class="mono-num">${esc(item.reporter_phone || '—')}</span></div>
+            <div><strong>البريد الإلكتروني:</strong> <span class="mono-num">${esc(item.reporter_email || '—')}</span></div>
           </div>
         </div>
       `;
       return;
     }
 
-    // Case 4: Viewer already sent a pending claim
+    // الحالة ٤: المستخدم أرسل طلباً بالفعل وبانتظار المراجعة
     if (item.has_active_claim) {
       panel.innerHTML = `
         <div class="detail-panel">
-          <div class="mono" style="color: var(--status-pending); margin-bottom: 6px;">[CLAIM PENDING]</div>
-          <h3 style="margin-bottom: 8px;">Verification under review</h3>
-          <p class="text-secondary" style="font-size: 0.9rem; margin-bottom: 16px;">
-            You have already submitted a claim for this item. Once the poster approves it, their contact info will unlock in your dashboard.
+          <div class="mono" style="color: var(--status-pending); margin-bottom: 6px;">قيد المراجعة</div>
+          <h3 style="margin-bottom: 8px;">طلب التحقق الخاص بك قيد المراجعة</h3>
+          <p class="text-secondary" style="font-size: 0.92rem; margin-bottom: 16px;">
+            لقد أرسلت طلباً على هذا الغرض بالفعل. فور موافقة صاحب البلاغ ستظهر بيانات التواصل في لوحة التحكم.
           </p>
-          <a href="dashboard.html" class="btn btn-ghost btn-sm">Track in Dashboard &rarr;</a>
+          <a href="dashboard.html" class="btn btn-ghost btn-sm">متابعة الطلب في لوحة التحكم &larr;</a>
         </div>
       `;
       return;
     }
 
-    // Case 5: Visitor not signed in
+    // الحالة ٥: زائر غير مسجل دخول
     if (!currentUser) {
       const nextUrl = encodeURIComponent(`item.html?id=${item.id}`);
       panel.innerHTML = `
         <div class="detail-panel">
-          <div class="mono-index" style="margin-bottom: 8px;">[VERIFICATION REQUIRED]</div>
-          <h3 style="margin-bottom: 8px;">${item.type === 'found' ? 'Is this your item?' : 'Did you find this item?'}</h3>
-          <p class="text-secondary" style="font-size: 0.9rem; margin-bottom: 18px;">
-            Sign in to submit an ownership claim or contact notice. Reporter phone numbers remain private until verified.
+          <div class="mono-index" style="margin-bottom: 8px;">[التحقق مطلوب]</div>
+          <h3 style="margin-bottom: 8px;">${item.type === 'found' ? 'هل هذا الغرض يخصك؟' : 'هل عثرت على هذا الغرض؟'}</h3>
+          <p class="text-secondary" style="font-size: 0.92rem; margin-bottom: 18px;">
+            سجّل دخولك لتقديم طلب إثبات ملكية أو إبلاغ صاحب الغرض. تبقى أرقام الهواتف محمية حتى يتم التحقق.
           </p>
-          <a href="auth.html?next=${nextUrl}" class="btn btn-accent">Sign In to Continue &rarr;</a>
+          <a href="auth.html?next=${nextUrl}" class="btn btn-accent">تسجيل الدخول للمتابعة &larr;</a>
         </div>
       `;
       return;
     }
 
-    // Case 6: Logged-in user can submit a new claim
+    // الحالة ٦: مستخدم مسجّل يمكنه إرسال طلب تحقق جديد
     const questionHtml = item.verification_question
       ? `
         <div class="verification-box">
-          <div class="mono-index" style="margin-bottom: 4px;">Finder&rsquo;s Verification Question</div>
-          <p style="font-size: 0.95rem; font-weight: 500;">${esc(item.verification_question)}</p>
+          <div class="mono" style="color: var(--accent); margin-bottom: 4px;">سؤال التحقق من صاحب البلاغ:</div>
+          <p style="font-size: 0.98rem; font-weight: 700;">${esc(item.verification_question)}</p>
         </div>
       `
       : '';
@@ -226,12 +226,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     panel.innerHTML = `
       <div class="detail-panel">
-        <div class="mono-index" style="margin-bottom: 8px;">[CLAIM PROTOCOL]</div>
+        <div class="mono-index" style="margin-bottom: 8px;">[طلب إثبات ملكية]</div>
         <h3 style="margin-bottom: 6px;">
-          ${item.type === 'found' ? 'Prove ownership to claim this item' : 'Let the owner know you found it'}
+          ${item.type === 'found' ? 'أثبت ملكيتك لاستلام الغرض' : 'أبلغ المالك أنك وجدت غرضه'}
         </h3>
-        <p class="text-secondary" style="font-size: 0.88rem; margin-bottom: 14px;">
-          Your message goes directly to the reporter. Once approved, their contact info unlocks immediately.
+        <p class="text-secondary" style="font-size: 0.9rem; margin-bottom: 14px;">
+          تصل رسالتك مباشرة لصاحب البلاغ، وفور موافقته تنفتح بيانات التواصل بينكما تلقائياً.
         </p>
 
         ${questionHtml}
@@ -239,7 +239,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <form id="claim-form" style="display: flex; flex-direction: column; gap: 16px;">
           <div class="form-group">
             <label for="claim-message" class="form-label">
-              ${item.verification_question ? 'Your Answer & Proof of Ownership' : 'Identifying Details / Message'}
+              ${item.verification_question ? 'إجابتك وتفاصيل إثبات الملكية' : 'تفاصيل مميزة / رسالتك لصاحب البلاغ'}
             </label>
             <textarea
               id="claim-message"
@@ -247,13 +247,13 @@ document.addEventListener('DOMContentLoaded', async () => {
               required
               minlength="8"
               placeholder="${item.type === 'found'
-                ? 'Describe unique marks, contents, serial info, or answer the verification question...'
-                : 'Share where and when you found it so the owner can confirm...'}"
+                ? 'اذكر علامات مميزة أو محتويات داخلية أو أجب على سؤال التحقق أعلاه...'
+                : 'اكتب أين ومتى عثرت على الغرض ليتواصل معك المالك...'}"
             ></textarea>
           </div>
 
           <div class="form-group">
-            <label for="claim-contact" class="form-label">Your Contact Info (Phone / Email)</label>
+            <label for="claim-contact" class="form-label">وسيلة التواصل الخاصة بك (هاتف أو بريد إلكتروني)</label>
             <input
               type="text"
               id="claim-contact"
@@ -266,7 +266,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <div class="form-error" id="claim-error"></div>
 
           <button type="submit" id="claim-submit-btn" class="btn btn-accent">
-            ${item.type === 'found' ? 'Submit Ownership Claim →' : 'Send Found Notice →'}
+            ${item.type === 'found' ? 'إرسال طلب إثبات الملكية ←' : 'إرسال إشعار العثور ←'}
           </button>
         </form>
       </div>
@@ -287,7 +287,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           message: document.getElementById('claim-message').value.trim(),
           contact_info: document.getElementById('claim-contact').value.trim(),
         });
-        TraceUI.showToast('Claim submitted! Waiting for poster approval.', 'success');
+        TraceUI.showToast('تم إرسال طلبك بنجاح! بانتظار موافقة صاحب البلاغ.', 'success');
         loadItem();
       } catch (err) {
         errorEl.textContent = err.message;

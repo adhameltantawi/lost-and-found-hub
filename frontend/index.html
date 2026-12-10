@@ -1,41 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TRACE. — Public Lost &amp; Found Archive</title>
+  <title>أثر. — منصة المفقودات والموجودات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-  <!-- Sticky Editorial Navigation -->
+  <!-- الشريط العلوي -->
   <header class="navbar">
     <div class="container navbar__inner">
-      <a href="index.html" class="brand">TRACE<span class="accent-dot accent-dot--sm"></span></a>
+      <a href="index.html" class="brand">أثر<span class="accent-dot accent-dot--sm"></span></a>
 
-      <nav aria-label="Primary navigation">
+      <nav aria-label="القائمة الرئيسية">
         <ul class="nav-links" id="nav-links">
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="browse.html">Archive</a></li>
-          <li><a href="report.html">Report</a></li>
-          <li><a href="#how-it-works">How It Works</a></li>
-          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="index.html" class="active">الرئيسية</a></li>
+          <li><a href="browse.html">الأرشيف</a></li>
+          <li><a href="report.html">أبلغ عن غرض</a></li>
+          <li><a href="#how-it-works">كيف تعمل المنصة</a></li>
+          <li><a href="dashboard.html">لوحة التحكم</a></li>
         </ul>
       </nav>
 
       <div class="nav-right">
         <a href="browse.html" class="status-pill status-pill--hide-md">
           <span class="live-dot"></span>
-          <span id="nav-live-count">Archive Live</span>
+          <span id="nav-live-count">الأرشيف نشط</span>
         </a>
-        <span class="nav-clock" id="nav-clock">LOC 00:00:00</span>
+        <span class="nav-clock" id="nav-clock">00:00:00</span>
         <div class="nav-auth-slot" id="nav-auth-slot"></div>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <button class="nav-toggle" id="nav-toggle" aria-label="فتح القائمة" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="3" y1="7" x2="21" y2="7"></line>
             <line x1="3" y1="17" x2="21" y2="17"></line>
@@ -46,7 +46,7 @@
   </header>
 
   <main>
-    <!-- Hero Section (OBSCURA Inspired) -->
+    <!-- القسم الافتتاحي (Hero) -->
     <section class="hero">
       <div class="hero__bg" aria-hidden="true"></div>
       <div class="hero__overlay" aria-hidden="true"></div>
@@ -54,104 +54,104 @@
       <div class="container hero__content">
         <div class="hero__eyebrow">
           <span class="mono-index">[00]</span>
-          <span class="mono text-secondary">Public Lost &amp; Found Registry &mdash; Citywide</span>
+          <span class="mono text-secondary">السجل العام للمفقودات والموجودات</span>
         </div>
 
         <h1 class="hero__title">
-          Lost items with<br>a way back home.
+          كل غرض مفقود<br>له طريق يعود به لصاحبه<span class="accent-dot"></span>
         </h1>
 
         <div class="hero__bottom">
           <p class="hero__subtitle">
-            Document found belongings, search verified reports in seconds, and prove ownership privately before sharing contact details.
+            وثّق ما عثرت عليه، ابحث في البلاغات الموثّقة خلال ثوانٍ، وتحقّق من هوية المالك الحقيقي بخصوصية تامة قبل مشاركة بيانات التواصل.
           </p>
 
           <div class="hero__actions">
-            <a href="browse.html" class="btn btn-accent">Explore Archive &rarr;</a>
-            <a href="report.html" class="btn btn-ghost">Report an Item +</a>
+            <a href="browse.html" class="btn btn-accent">تصفح الأرشيف &larr;</a>
+            <a href="report.html" class="btn btn-ghost">أبلغ عن غرض +</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Live Archive Statistics Strip -->
-    <section class="stats-strip" aria-label="Archive statistics">
+    <!-- شريط الإحصائيات الحية -->
+    <section class="stats-strip" aria-label="إحصائيات المنصة">
       <div class="container">
         <div class="stats-grid">
           <div class="stat-cell">
             <div class="stat-value" id="stat-total">--</div>
-            <div class="stat-label">Total Reports Logged</div>
+            <div class="stat-label">إجمالي البلاغات المسجّلة</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-value" id="stat-found">--</div>
-            <div class="stat-label">Found &amp; Awaiting Owner</div>
+            <div class="stat-value stat-value--accent" id="stat-found">--</div>
+            <div class="stat-label">موجودات بانتظار أصحابها</div>
           </div>
           <div class="stat-cell">
             <div class="stat-value" id="stat-lost">--</div>
-            <div class="stat-label">Active Lost Notices</div>
+            <div class="stat-label">بلاغات مفقودات نشطة</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-value" id="stat-returned">--</div>
-            <div class="stat-label">Safely Returned</div>
+            <div class="stat-value stat-value--accent" id="stat-returned">--</div>
+            <div class="stat-label">أغراض عادت لأصحابها</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- How It Works Section (OBSCURA "What we do." Pattern) -->
+    <!-- قسم خطوات العمل -->
     <section class="section" id="how-it-works">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">How it works<span class="accent-dot"></span></h2>
-          <div class="section-meta"><span>[01]</span> &mdash; Four steps, zero friction</div>
+          <h2 class="section-title">كيف تعمل المنصة<span class="accent-dot"></span></h2>
+          <div class="section-meta"><span>[01]</span> أربع خطوات بسيطة وآمنة</div>
         </div>
 
         <div class="process-list">
           <a href="report.html" class="process-row">
             <span class="process-num">01</span>
-            <h3 class="process-title">Report &amp; Document</h3>
+            <h3 class="process-title">الإبلاغ والتوثيق</h3>
             <p class="process-desc">
-              Post what you found or lost with location, date, photo evidence, and an optional secret verification question.
+              انشر تفاصيل الغرض الذي عثرت عليه أو فقدته مع المكان والتاريخ والصورة، وأضف سؤال تحقق سري لحماية الخصوصية.
             </p>
-            <span class="process-arrow" aria-hidden="true">&rarr;</span>
+            <span class="process-arrow" aria-hidden="true">&larr;</span>
           </a>
 
           <a href="browse.html" class="process-row">
             <span class="process-num">02</span>
-            <h3 class="process-title">Search &amp; Filter</h3>
+            <h3 class="process-title">البحث والفلترة الفورية</h3>
             <p class="process-desc">
-              Narrow down the live public archive instantly by category, report type, area name, or keywords.
+              ابحث في السجل العام لحظياً باستخدام الكلمات المفتاحية أو التصنيف أو المنطقة أو نوع البلاغ (موجود / مفقود).
             </p>
-            <span class="process-arrow" aria-hidden="true">&rarr;</span>
+            <span class="process-arrow" aria-hidden="true">&larr;</span>
           </a>
 
           <a href="browse.html?type=found" class="process-row">
             <span class="process-num">03</span>
-            <h3 class="process-title">Verify Ownership</h3>
+            <h3 class="process-title">إثبات الملكية بخصوصية</h3>
             <p class="process-desc">
-              Claimants answer the finder&rsquo;s prompt privately. Contact details stay protected until the match is confirmed.
+              يجيب صاحب الغرض على سؤال التحقق السري أو يقدم تفاصيل مميزة، بينما تبقى أرقام الهواتف مخفية تماماً لحين التأكد.
             </p>
-            <span class="process-arrow" aria-hidden="true">&rarr;</span>
+            <span class="process-arrow" aria-hidden="true">&larr;</span>
           </a>
 
           <a href="dashboard.html" class="process-row">
             <span class="process-num">04</span>
-            <h3 class="process-title">Safe Handover</h3>
+            <h3 class="process-title">التسليم الآمن</h3>
             <p class="process-desc">
-              Approve the verified claim from your dashboard to unlock direct contact and mark the item as safely returned.
+              عند موافقة صاحب البلاغ على الطلب من لوحة التحكم، تظهر بيانات التواصل للطرفين ويتم تحديث الحالة إلى «تم التسليم».
             </p>
-            <span class="process-arrow" aria-hidden="true">&rarr;</span>
+            <span class="process-arrow" aria-hidden="true">&larr;</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Latest Archive Entries -->
+    <!-- أحدث البلاغات -->
     <section class="section">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">Recent reports<span class="accent-dot"></span></h2>
-          <div class="section-meta"><span>[02]</span> &mdash; Latest verified entries</div>
+          <h2 class="section-title">أحدث البلاغات<span class="accent-dot"></span></h2>
+          <div class="section-meta"><span>[02]</span> آخر ما تم تسجيله في الأرشيف</div>
         </div>
 
         <div class="items-grid" id="recent-items-grid">
@@ -161,7 +161,7 @@
         </div>
 
         <div style="margin-top: 44px; display: flex; justify-content: center;">
-          <a href="browse.html" class="btn btn-accent">View Full Archive &rarr;</a>
+          <a href="browse.html" class="btn btn-accent">عرض الأرشيف بالكامل &larr;</a>
         </div>
       </div>
     </section>
@@ -169,8 +169,8 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <a href="index.html" class="brand">TRACE<span class="accent-dot accent-dot--sm"></span></a>
-      <p class="footer__meta">Public Lost &amp; Found Platform &mdash; Built with HTML, CSS, Vanilla JS &amp; PHP (SQLite PDO)</p>
+      <a href="index.html" class="brand">أثر<span class="accent-dot accent-dot--sm"></span></a>
+      <p class="footer__meta">منصة أثر للمفقودات والموجودات &mdash; مبنية باستخدام HTML و CSS و Vanilla JS و PHP (SQLite PDO)</p>
     </div>
   </footer>
 

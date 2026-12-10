@@ -51,11 +51,11 @@ try {
                 ItemController::delete($pdo);
                 break;
             default:
-                jsonError('Unknown items action.', 404);
+                jsonError('إجراء البلاغات غير معروف.', 404);
         }
     }
 
-    jsonError('Method not allowed.', 405);
+    jsonError('طريقة الطلب غير مسموح بها.', 405);
 } catch (Throwable $e) {
-    jsonError('Server error: ' . $e->getMessage(), 500);
+    jsonError('خطأ في السيرفر: ' . $e->getMessage(), 500);
 }
