@@ -1,0 +1,51 @@
+/* ==========================================================================
+   TRACE. Design System Tokens
+   Dark Editorial Aesthetic inspired by OBSCURA
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --bg-primary: #0b0b0d;
+  --bg-surface: #111115;
+  --bg-elevated: #17171d;
+  --bg-input: #0e0e12;
+
+  /* Typography Colors */
+  --text-primary: #f2f2f2;
+  --text-secondary: #9a9aa6;
+  --text-muted: #666672;
+
+  /* Signature Vermilion Accent */
+  --accent: #e83b30;
+  --accent-hover: #ff4d42;
+  --accent-soft: rgba(232, 59, 48, 0.12);
+  --accent-border: rgba(232, 59, 48, 0.5);
+
+  /* Semantic Status Colors */
+  --status-found: #34d399;
+  --status-found-bg: rgba(52, 211, 153, 0.12);
+  --status-lost: #e83b30;
+  --status-lost-bg: rgba(232, 59, 48, 0.14);
+  --status-returned: #94a3b8;
+  --status-returned-bg: rgba(148, 163, 184, 0.14);
+  --status-pending: #f59e0b;
+  --status-pending-bg: rgba(245, 158, 11, 0.14);
+
+  /* Hairline Borders */
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* Fonts */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  /* Layout & Spacing */
+  --container-max: 1240px;
+  --nav-height: 72px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+
+  /* Transitions */
+  --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}

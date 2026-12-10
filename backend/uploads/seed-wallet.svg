@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="bgW" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#efece5"/>
+    </radialGradient>
+    <linearGradient id="leatherLight" x1="210" y1="180" x2="590" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9a6b49"/>
+      <stop offset="100%" stop-color="#6d472d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgW)"/>
+  <path d="M40 70 V40 H70 M760 70 V40 H730 M40 530 V560 H70 M760 530 V560 H730" stroke="#d4d0c5" stroke-width="1.5"/>
+  <line x1="400" y1="40" x2="400" y2="560" stroke="#e4e0d6" stroke-dasharray="4 8"/>
+  <line x1="40" y1="300" x2="760" y2="300" stroke="#e4e0d6" stroke-dasharray="4 8"/>
+  <ellipse cx="408" cy="434" rx="195" ry="24" fill="#141519" opacity="0.1"/>
+  <g transform="rotate(-5 400 300)">
+    <rect x="215" y="185" width="370" height="230" rx="22" fill="url(#leatherLight)" stroke="#5b3a24" stroke-width="1.5"/>
+    <rect x="231" y="201" width="338" height="198" rx="14" stroke="rgba(255,255,255,0.32)" stroke-width="1.5" stroke-dasharray="7 6"/>
+    <line x1="400" y1="186" x2="400" y2="414" stroke="rgba(0,0,0,0.22)" stroke-width="3"/>
+    <path d="M250 185 V165 C250 158 256 152 263 152 H372 C379 152 385 158 385 165 V185" fill="#ffffff" stroke="#d4d0c5" stroke-width="1.5"/>
+    <line x1="270" y1="168" x2="335" y2="168" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+    <rect x="520" y="274" width="76" height="52" rx="12" fill="#7c5236" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+    <circle cx="546" cy="300" r="8" fill="#f7f6f2" stroke="#5b3a24" stroke-width="1.5"/>
+    <circle cx="546" cy="300" r="3" fill="#0F766E"/>
+  </g>
+  <circle cx="726" cy="539" r="5" fill="#0F766E"/>
+</svg>

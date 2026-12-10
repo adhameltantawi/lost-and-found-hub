@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="bgK" cx="50%" cy="48%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#efece5"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="350" y1="220" x2="560" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d8b572"/>
+      <stop offset="55%" stop-color="#b48c44"/>
+      <stop offset="100%" stop-color="#87662d"/>
+    </linearGradient>
+    <linearGradient id="fobLight" x1="220" y1="200" x2="360" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2c313b"/>
+      <stop offset="100%" stop-color="#17191f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgK)"/>
+  <path d="M40 70 V40 H70 M760 70 V40 H730 M40 530 V560 H70 M760 530 V560 H730" stroke="#d4d0c5" stroke-width="1.5"/>
+  <ellipse cx="400" cy="448" rx="175" ry="20" fill="#141519" opacity="0.09"/>
+  <circle cx="385" cy="215" r="46" stroke="#646975" stroke-width="7"/>
+  <g transform="rotate(14 315 320)">
+    <rect x="255" y="220" width="112" height="196" rx="28" fill="url(#fobLight)" stroke="#404654" stroke-width="2"/>
+    <rect x="275" y="250" width="72" height="132" rx="16" fill="#232730"/>
+    <rect x="289" y="268" width="44" height="24" rx="6" fill="#323845"/>
+    <rect x="289" y="304" width="44" height="24" rx="6" fill="#323845"/>
+    <rect x="289" y="340" width="44" height="24" rx="6" fill="#323845" stroke="#0F766E" stroke-width="1.5"/>
+    <circle cx="311" cy="352" r="3.5" fill="#14b8a6"/>
+  </g>
+  <g transform="rotate(-24 465 305)">
+    <circle cx="445" cy="245" r="34" fill="url(#brass)" stroke="#8c6a30" stroke-width="1.5"/>
+    <circle cx="445" cy="233" r="9" fill="#f5f3ed"/>
+    <path d="M435 278 H455 V406 L445 418 L435 406 V384 H444 V372 H435 V354 H446 V340 H435 V318 H443 V306 H435 Z" fill="url(#brass)"/>
+  </g>
+  <g transform="rotate(-48 490 295)">
+    <circle cx="490" cy="250" r="28" fill="#9ca3af" stroke="#6b7280" stroke-width="1.5"/>
+    <circle cx="490" cy="240" r="7" fill="#f5f3ed"/>
+    <path d="M482 276 H498 V388 L490 398 L482 388 V365 H490 V352 H482 V332 H491 V320 H482 Z" fill="#9ca3af"/>
+  </g>
+  <circle cx="726" cy="539" r="5" fill="#0F766E"/>
+</svg>
