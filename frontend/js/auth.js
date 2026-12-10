@@ -34,15 +34,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   regModeBtn.addEventListener('click', () => setMode('register'));
 
   // ملء سريع لحسابات التجربة والمناقشة
-  document.getElementById('fill-layla').addEventListener('click', () => {
+  document.getElementById('fill-adham').addEventListener('click', () => {
     setMode('login');
-    document.getElementById('login-email').value = 'layla@athar.local';
+    document.getElementById('login-email').value = 'adham@athar.local';
     document.getElementById('login-password').value = 'demo1234';
   });
 
-  document.getElementById('fill-omar').addEventListener('click', () => {
+  document.getElementById('fill-ahmed').addEventListener('click', () => {
     setMode('login');
-    document.getElementById('login-email').value = 'omar@athar.local';
+    document.getElementById('login-email').value = 'ahmed@athar.local';
     document.getElementById('login-password').value = 'demo1234';
   });
 

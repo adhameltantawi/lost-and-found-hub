@@ -21,7 +21,7 @@ async function loadStats() {
 
     const liveLabel = document.getElementById('nav-live-count');
     if (liveLabel) {
-      liveLabel.textContent = `الأرشيف نشط · ${s.found_open + s.lost_open} بلاغ مفتوح`;
+      liveLabel.textContent = `المنصورة · ${s.found_open + s.lost_open} بلاغ مفتوح`;
     }
   } catch (err) {
     console.error('فشل تحميل الإحصائيات:', err);

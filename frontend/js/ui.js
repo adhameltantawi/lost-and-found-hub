@@ -1,6 +1,6 @@
 /**
  * أثر. — أدوات الواجهة المشتركة
- * تشمل الحماية من XSS، الساعة الحية، حالة تسجيل الدخول في الشريط العلوي، كروت البلاغات، والتنبيهات.
+ * تشمل الحماية من XSS، حالة تسجيل الدخول في الشريط العلوي، كروت البلاغات، والتنبيهات.
  */
 
 window.TraceUI = (function () {
@@ -54,22 +54,6 @@ window.TraceUI = (function () {
       toast.style.transition = 'all 0.2s ease';
       setTimeout(() => toast.remove(), 220);
     }, 3400);
-  }
-
-  /**
-   * ساعة رقمية حية في الشريط العلوي.
-   */
-  function initClock() {
-    const el = document.getElementById('nav-clock');
-    if (!el) return;
-
-    const tick = () => {
-      const now = new Date();
-      el.textContent = now.toLocaleTimeString('en-GB', { hour12: false });
-    };
-
-    tick();
-    setInterval(tick, 1000);
   }
 
   /**
@@ -171,7 +155,6 @@ window.TraceUI = (function () {
   }
 
   async function boot() {
-    initClock();
     initMobileNav();
     return initAuthNav();
   }

@@ -4,7 +4,7 @@
  *
  * Uses a single portable SQLite file stored in `backend/database/lost_found.sqlite`.
  * On the very first request, it automatically creates the tables from `schema.sql`
- * and populates sample Arabic demo records so the app is ready immediately.
+ * and populates realistic Mansoura Arabic demo records.
  */
 
 declare(strict_types=1);
@@ -65,10 +65,10 @@ function initializeSchema(PDO $pdo): void
 }
 
 /**
- * Inserts realistic Arabic demo accounts and Lost & Found records on first run.
+ * Inserts realistic Mansoura demo accounts and Lost & Found records on first run.
  * Demo credentials:
- *   - layla@athar.local / demo1234
- *   - omar@athar.local  / demo1234
+ *   - adham@athar.local / demo1234
+ *   - ahmed@athar.local / demo1234
  */
 function seedDemoData(PDO $pdo): void
 {
@@ -79,21 +79,24 @@ function seedDemoData(PDO $pdo): void
 
     $passwordHash = password_hash('demo1234', PASSWORD_DEFAULT);
 
-    // 1. Seed Demo Users
+    // 1. Seed Demo Users (أدهم، أحمد، محمد، علي)
     $userStmt = $pdo->prepare(
         'INSERT INTO users (full_name, email, phone, password_hash) VALUES (?, ?, ?, ?)'
     );
 
-    $userStmt->execute(['ليلى منصور', 'layla@athar.local', '0100 412 8890', $passwordHash]);
-    $laylaId = (int) $pdo->lastInsertId();
+    $userStmt->execute(['أدهم طنطاوي', 'adham@athar.local', '0100 412 8890', $passwordHash]);
+    $adhamId = (int) $pdo->lastInsertId();
 
-    $userStmt->execute(['عمر حسن', 'omar@athar.local', '0111 734 2219', $passwordHash]);
-    $omarId = (int) $pdo->lastInsertId();
+    $userStmt->execute(['أحمد السيد', 'ahmed@athar.local', '0111 734 2219', $passwordHash]);
+    $ahmedId = (int) $pdo->lastInsertId();
 
-    $userStmt->execute(['نادية كريم', 'nadia@athar.local', '0122 509 6140', $passwordHash]);
-    $nadiaId = (int) $pdo->lastInsertId();
+    $userStmt->execute(['محمد علي', 'mohamed@athar.local', '0122 509 6140', $passwordHash]);
+    $mohamedId = (int) $pdo->lastInsertId();
 
-    // 2. Seed Sample Lost & Found Items (Arabic)
+    $userStmt->execute(['علي محمود', 'ali@athar.local', '0109 628 4310', $passwordHash]);
+    $aliId = (int) $pdo->lastInsertId();
+
+    // 2. Seed Sample Lost & Found Items in Mansoura & Dakahlia
     $itemStmt = $pdo->prepare(
         'INSERT INTO items
             (user_id, type, title, category, location, event_date, description, verification_question, image_path, status)
@@ -103,75 +106,75 @@ function seedDemoData(PDO $pdo): void
 
     $sampleItems = [
         [
-            $laylaId,
+            $adhamId,
             'found',
-            'سماعة رأس لاسلكية رمادي داكن',
+            'سماعة رأس لاسلكية رمادي وفضي',
             'إلكترونيات',
-            'منطقة مقاهي الزمالك، القاهرة',
+            'حي الجامعة، المنصورة — بجوار بوابة توشكى',
             date('Y-m-d', strtotime('-2 days')),
-            'تم العثور على السماعة متروكة على طاولة خارجية بجوار مدخل المخبز حوالي الساعة ٧:٣٠ مساءً. حالتها ممتازة وداخل جراب قماش خفيف.',
+            'تم العثور على السماعة متروكة على طاولة خارجية بأحد كافيهات حي الجامعة حوالي الساعة ٧:٣٠ مساءً. حالتها ممتازة ومحفوظة بأمان لحين تسليمها لصاحبها.',
             'ما هي العلامة التجارية والملصق الصغير الموجود على الجانب الأيسر للسماعة؟',
             'seed-headphones.jpg',
             'open',
         ],
         [
-            $omarId,
+            $ahmedId,
             'found',
             'محفظة جلد طبيعي بني داكن',
             'محافظ وبطاقات',
-            'محطة مترو المعادي — رصيف ٢',
+            'شارع أحمد ماهر، المنصورة — بجوار المكتبات',
             date('Y-m-d', strtotime('-1 day')),
-            'وجدتها بالقرب من بوابات التذاكر في الصباح. تحتوي على كروت مواصلات وإيصالات — محتفظ بها بأمان كامل لحين التأكد من صاحبها الحقيقي.',
-            'ما هي الحروف المحفورة في الزاوية الداخلية للمحفظة؟',
-            'seed-wallet.svg',
+            'وجدتها على الرصيف بشارع أحمد ماهر صباحاً. تحتوي على كارنيهات وبعض الإيصالات — محتفظ بها بأمان كامل لحين التأكد من صاحبها الحقيقي.',
+            'ما الاسم المكتوب على الكارنيه الداخلي وما عدد الكروت الموجودة بها؟',
+            'seed-wallet.jpg',
             'open',
         ],
         [
-            $nadiaId,
+            $mohamedId,
             'found',
-            'ميدالية بها ريموت سيارة ومفاتيح منزل',
+            'ريموت سيارة ومفاتيح منزل في ميدالية معدنية',
             'مفاتيح',
-            'ممر المكتبات — وسط البلد',
+            'منطقة الاستاد، المنصورة — بجوار البوابة الرئيسية',
             date('Y-m-d', strtotime('-3 days')),
-            'مجموعة مفاتيح نحاسية مع ريموت سيارة أسود في حلقة معدنية واحدة، تم العثور عليها عند درجات المدخل الرئيسي.',
-            'ما نوع شعار السيارة الموجود على الريموت وما لون الميدالية الصغيرة المرفقة؟',
-            'seed-keys.svg',
+            'مجموعة مفاتيح نحاسية مع ريموت سيارة أسود في حلقة معدنية واحدة، تم العثور عليها بالقرب من مدخل الاستاد الرئيسي.',
+            'ما نوع السيارة الخاص بالريموت وكم عدد المفاتيح المرفقة في الميدالية؟',
+            'seed-keys.jpg',
             'open',
         ],
         [
-            $laylaId,
+            $aliId,
             'lost',
-            'ساعة يد كلاسيكية فضية بسوار أسود',
+            'ساعة يد كلاسيكية فضية بسوار جلدي أسود',
             'إكسسوارات',
-            'حديقة القاهرة الجديدة — الممشى الغربي',
+            'طلخا — بجوار كوبري طلخا الجديد',
             date('Y-m-d', strtotime('-4 days')),
-            'فقدت ساعتي الكلاسيكية ذات الإطار الفضي والسوار الجلدي الأسود أثناء المشي بالقرب من النافورة الجنوبية. لها قيمة معنوية كبيرة لدي وأرجو التواصل في حال العثور عليها.',
+            'فقدت ساعتي الكلاسيكية ذات الإطار الفضي والميناء الأبيض والسوار الجلدي الأسود أثناء السير ناحية كوبري طلخا. لها قيمة معنوية كبيرة لدي وأرجو التواصل في حال العثور عليها.',
             null,
-            'seed-watch.svg',
+            'seed-watch.jpg',
             'open',
         ],
         [
-            $omarId,
+            $mohamedId,
             'lost',
-            'حقيبة ظهر قماش رمادي (لابتوب ١٥ بوصة)',
+            'حقيبة ظهر قماش كحلي داكن (لابتوب ١٥ بوصة)',
             'حقائب',
-            'الكوربة، مصر الجديدة — بجوار الموقف',
+            'أجا — موقف المنصورة العمومي',
             date('Y-m-d', strtotime('-5 days')),
-            'نسيت حقيبة ظهر رمادية داكنة على المقعد، بداخلها كراسات جامعية وشاحن فضي وملف رسومات. أرجو ممن وجدها التواصل معي.',
+            'نسيت حقيبة ظهر كحلي داكنة عند موقف أجا، بداخلها كشاكيل محاضرات وشاحن فضي وملف أوراق مهمة. أرجو ممن عثر عليها التواصل معي فوراً.',
             null,
-            null,
+            'seed-backpack.jpg',
             'open',
         ],
         [
-            $nadiaId,
+            $adhamId,
             'found',
-            'نظارة طبية بإطار معدني فضي داخل علبة كحلي',
+            'نظارة طبية بإطار معدني رفيع',
             'إكسسوارات',
-            'مخرج مترو الأوبرا — الجهة الغربية',
+            'شارع المشاية السفلية، المنصورة — بجوار نادي الجزيرة',
             date('Y-m-d', strtotime('-7 days')),
-            'نظارة طبية بإطار رفيع داخل علبة صلبة لونها كحلي داكن. تم التحقق من صاحبها وتسليمها له بنجاح.',
-            'ما لون منديل تنظيف العدسات الموجود داخل العلبة؟',
-            null,
+            'نظارة طبية بإطار معدني رفيع تم العثور عليها متروكة على طاولة بأحد كافيهات المشاية السفلية. تم التحقق من صاحبها وتسليمها له بنجاح.',
+            'ما لون الجراب أو العلامة المكتوبة على ذراع النظارة؟',
+            'seed-glasses.jpg',
             'returned',
         ],
     ];
@@ -188,12 +191,12 @@ function seedDemoData(PDO $pdo): void
          VALUES (?, ?, ?, ?, ?)'
     );
 
-    // Omar claims Layla's found headphones
+    // أحمد يطلب استلام السماعة التي وجدها أدهم في حي الجامعة
     $claimStmt->execute([
         $itemIds[0],
-        $omarId,
-        'السماعة نوعها سوني WH-1000XM4 وعليها ملصق مثلث صغير أحمر على الجانب الأيسر. نسيتها بعد ما قفلت اللابتوب مباشرة.',
-        '0111 734 2219 / omar@athar.local',
+        $ahmedId,
+        'السماعة نوعها سوني وعليها ملصق مثلث صغير أحمر على الجانب الأيسر. نسيتها على الترابيزة في حي الجامعة بعد المحاضرة مباشرة.',
+        '0111 734 2219 / ahmed@athar.local',
         'pending',
     ]);
 }
